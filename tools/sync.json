@@ -8,5 +8,7 @@
     "plugins/cheat-sheets/skills/teaching-cheat-sheet/scripts/pincheck.py",
     "plugins/cheat-sheets/skills/prep-sheet/scripts/pincheck.py",
     "plugins/cheat-sheets/skills/expert-report-section-cheat-sheet/scripts/pincheck.py"
-  ]
+  ],
+  "src/pincite/exambank.py": ["plugins/exam-prep/skills/exam-prep/scripts/exambank.py"],
+  "src/pincite/examtest.py": ["plugins/exam-prep/skills/exam-prep/scripts/examtest.py"]
 }

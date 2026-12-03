@@ -1,6 +1,6 @@
 {
   "name": "pincite",
-  "description": "Evidence-grade research skills: litigation citation tables and pin-cited teaching sheets, each backed by tested verification tooling.",
+  "description": "Evidence-grade research and study skills: litigation citation tables, pin-cited teaching sheets and a blind-tested exam-prep system, each backed by tested verification tooling.",
   "owner": {
     "name": "Eliana Shor",
     "url": "https://github.com/elianashor"
@@ -15,6 +15,11 @@
       "name": "cheat-sheets",
       "source": "./plugins/cheat-sheets",
       "description": "Pin-cited teaching sheets for testimony, argument and exam prep, with mechanical fact verification and a negative control."
+    },
+    {
+      "name": "exam-prep",
+      "source": "./plugins/exam-prep",
+      "description": "Predict an exam from course materials with a blind-tested algorithm, then practice in an installable app with rubric grading, Learn-from-misses lessons and synced progress."
     }
   ]
 }

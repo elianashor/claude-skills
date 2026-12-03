@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exam Practice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE: the same blue-book study tool as Exam 1, calm and exam-like.
+   IDEA: a blue-book exam cover band, then one working column: tabs, filters, question map, the open question.
+   PICTURE: the open question sheet itself.
+   COLOUR and TYPE: book blue on pale paper, green/amber/red only for right, building, missed.
+   LAYOUT: one column, sticky tabs, stacks naturally on a phone. */
+:root{--paper:#f3f6f9;--surface:#fff;--ink:#15253a;--muted:#586a7f;--rule:#d5e0ea;--line:#e4ecf3;--book:#2c69a0;--book-ink:#fff;--book-soft:#e2edf7;--good:#2b7a4b;--good-soft:#e3f2e9;--warn:#a8701a;--warn-soft:#faf0dc;--bad:#b23b2c;--bad-soft:#f8e5e2;
+--f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-body:"Public Sans","Helvetica Neue",Arial,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1721;--surface:#16212e;--ink:#e5edf5;--muted:#9babbd;--rule:#2a3a4d;--line:#223142;--book:#6aa6dc;--book-ink:#0d1a28;--book-soft:#1b3048;--good:#62c08b;--good-soft:#163325;--warn:#e3ac4f;--warn-soft:#382c15;--bad:#ea7d6c;--bad-soft:#3b1f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1721;--surface:#16212e;--ink:#e5edf5;--muted:#9babbd;--rule:#2a3a4d;--line:#223142;--book:#6aa6dc;--book-ink:#0d1a28;--book-soft:#1b3048;--good:#62c08b;--good-soft:#163325;--warn:#e3ac4f;--warn-soft:#382c15;--bad:#ea7d6c;--bad-soft:#3b1f1b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+[hidden]{display:none!important}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--book);outline-offset:2px}
+.cover{background:var(--book);color:var(--book-ink)}
+.cover .wrap{padding-block:22px 18px;display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:600}
+.cover h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,40px);line-height:1.05;margin:4px 0 0}
+.label{border:1.5px solid currentColor;border-radius:4px;padding:8px 12px;font-size:12.5px;line-height:1.5}
+.label .row{display:flex;gap:8px}.label .k{opacity:.8;min-width:54px;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding-top:1px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.tabs .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto}
+.tab{background:none;border:0;padding:12px 12px 10px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--book)}
+.spacer{flex:1}.save-state{font-size:12px;color:var(--muted);white-space:nowrap;padding-left:8px}
+main .wrap{padding-block:20px 60px;display:grid;gap:18px}
+.view{display:grid;gap:18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.field{display:grid;gap:4px;flex:1 1 170px}
+.field label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+select{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:9px 10px;width:100%;font-size:16px}
+.map{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--f-mono);font-size:12px;min-width:44px;min-height:34px;padding:5px 7px;border-radius:5px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+.chip.s-good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.chip.s-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.chip.s-fix{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.chip.current{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid var(--rule);background:var(--surface)}
+.legend .lg-good::before{background:var(--good-soft);border-color:var(--good)}
+.legend .lg-fix::before{background:var(--warn-soft);border-color:var(--warn)}
+.legend .lg-bad::before{background:var(--bad-soft);border-color:var(--bad)}
+.sheet{background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.sheet-head{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.qno{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--book-soft);white-space:nowrap}
+.pill.src{background:transparent;border:1px solid var(--rule);color:var(--muted);white-space:normal}
+.setup{font-size:15px;background:var(--paper);border-left:3px solid var(--book);padding:8px 12px;border-radius:4px;white-space:pre-wrap;max-width:70ch}
+.stem{font-size:16px;font-weight:600;max-width:68ch;white-space:pre-wrap}
+.body{padding:14px 18px 16px;display:grid;gap:10px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);text-align:left;min-height:44px}
+.opt input{margin-top:4px;accent-color:var(--book);width:18px;height:18px;flex:none}
+.opt .lt{font-family:var(--f-mono);font-weight:600;color:var(--muted)}
+.opt.is-right{border-color:var(--good);background:var(--good-soft)}
+.opt.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.opt.is-x{opacity:.5}.opt.is-x>span:last-child,.opt.is-x .lt{text-decoration:line-through;text-decoration-thickness:2px}
+.xtip{font-size:12px;color:var(--muted)}
+.conf{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.conf .cl{font-size:13px;font-weight:600;color:var(--muted);margin-right:2px}
+.conf button{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;min-height:36px}
+.conf button[aria-pressed="true"]{background:var(--book);border-color:var(--book);color:var(--book-ink)}
+.cnote{font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;background:var(--warn-soft);color:var(--warn)}
+.field .flabel{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.field label.switch{display:flex;align-items:center;gap:8px;min-height:42px;cursor:pointer;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:500;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:0 10px}
+.switch input{width:20px;height:20px;accent-color:var(--book);margin:0}
+textarea.ans{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);resize:vertical}
+textarea.ans.sm{min-height:60px}
+.mine{background:var(--paper);border:1px solid var(--rule);padding:8px 12px;border-radius:6px;white-space:pre-wrap;max-width:70ch}
+.rubric{display:grid;gap:6px}
+.rline{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);font-size:14px;cursor:pointer}
+.rline input{width:18px;height:18px;margin-top:2px;accent-color:var(--good);flex:none}
+.rline .rp{font-family:var(--f-mono);font-weight:700;color:var(--muted);flex:none}
+.rline.hit{border-color:var(--good);background:var(--good-soft)}
+.model{background:var(--paper);border-left:3px solid var(--good);padding:8px 12px;border-radius:4px;white-space:pre-wrap;max-width:70ch}
+.sec-t{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:4px}
+.part{border-top:1px dashed var(--rule);padding-top:12px;display:grid;gap:8px}
+.part:first-child{border-top:0;padding-top:0}
+.part .pstem{font-weight:600;max-width:68ch;white-space:pre-wrap}
+.pin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.pv{font-size:16px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);width:190px;font-family:var(--f-mono)}
+input.pv.ok{border-color:var(--good);background:var(--good-soft)}input.pv.no{border-color:var(--bad);background:var(--bad-soft)}
+.score{font-family:var(--f-display);font-weight:700;font-size:22px}
+.pill.pts{background:transparent;border:1px solid var(--book);color:var(--book)}
+.fb{white-space:pre-wrap;max-width:70ch;font-size:14px}
+.cmts{padding:12px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.cmt{border:1px solid var(--rule);border-radius:6px;padding:8px 10px;background:var(--surface);display:grid;gap:4px;font-size:14px}
+.cmt .who{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cst{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--muted)}
+.cst.answered{background:var(--book-soft);color:var(--book)}.cst.fixed{background:var(--good-soft);color:var(--good)}
+.reply{border-left:3px solid var(--book);padding:4px 10px;white-space:pre-wrap}
+.cform{display:grid;gap:8px}.cform .kinds{display:flex;gap:6px;flex-wrap:wrap}
+.mrow2{padding:12px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.mrow2:first-child{border-top:0}
+.due{font-size:12px;font-weight:700;color:var(--warn)}
+.foot{padding-block:0 30px;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.lesson{display:grid;gap:6px;background:var(--paper);border-radius:6px;padding:10px 12px}
+.lesson .wrongbox{border-left:3px solid var(--bad);padding:4px 10px;white-space:pre-wrap}
+.lesson .rightbox{border-left:3px solid var(--good);padding:4px 10px;white-space:pre-wrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--rule);background:var(--surface);padding:9px 14px;border-radius:6px;font-weight:600;font-size:14px;min-height:40px}
+.btn.primary{background:var(--book);border-color:var(--book);color:var(--book-ink)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted);padding-inline:6px}
+.btn:disabled{opacity:.55;cursor:default}
+.hint{font-size:12.5px;color:var(--muted)}
+.result{border-radius:6px;padding:12px 14px;display:grid;gap:8px;font-size:14.5px}
+.r-correct{background:var(--good-soft)}.r-incorrect{background:var(--bad-soft)}
+.verdict{font-weight:700}.r-correct .verdict{color:var(--good)}.r-incorrect .verdict{color:var(--bad)}
+.why{white-space:pre-wrap;max-width:70ch}.why b{font-weight:700}
+.trap{display:inline-block;font-size:12px;font-weight:700;color:var(--bad);border:1px solid var(--bad);border-radius:999px;padding:1px 8px;background:var(--surface)}
+.nav{display:flex;justify-content:space-between;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:var(--paper);flex-wrap:wrap;align-items:center}
+.explain{padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.explain .out{white-space:pre-wrap;max-width:70ch;font-size:14.5px}
+.empty{padding:30px 18px;text-align:center;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.stat .n{font-family:var(--f-display);font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--muted)}
+h2{font-family:var(--f-display);font-size:21px;margin:6px 0 0}h3{font-size:15px;margin:0}
+.topics{background:var(--surface);border:1px solid var(--rule);border-radius:8px}
+.trow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:10px 14px;border:0;border-top:1px solid var(--line);width:100%;background:none;text-align:left;min-height:44px}
+.trow:first-child{border-top:0}
+.tname{font-weight:600}.tsub{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:5px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--book)}
+.bar i.good{background:var(--good)}.bar i.warn{background:var(--warn)}.bar i.bad{background:var(--bad)}
+.status{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.st-strong{background:var(--good-soft);color:var(--good)}.st-build{background:var(--warn-soft);color:var(--warn)}.st-help{background:var(--bad-soft);color:var(--bad)}.st-none{background:var(--line);color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px;display:grid;gap:8px;align-content:start}
+.card ul,.card ol{margin:0;padding-left:18px;display:grid;gap:6px}
+.linkbtn{background:none;border:0;padding:0;color:var(--book);font-weight:600;text-decoration:underline;text-underline-offset:2px;text-align:left}
+.muted{color:var(--muted)}
+.notice{font-size:13.5px;padding:10px 12px;border-radius:6px;background:var(--book-soft)}
+.doc{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:18px 20px}
+.doc h3{margin:14px 0 4px;color:var(--book)}.doc p{margin:6px 0;max-width:72ch}.doc ul{margin:6px 0;padding-left:20px;max-width:72ch}.doc li{margin:3px 0}
+.trap-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.count{font-family:var(--f-display);font-weight:700;font-size:20px;min-width:28px;text-align:right;color:var(--bad)}
+.mrow{padding:12px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.mrow:first-child{border-top:0}
+.mlabel{font-weight:700;font-size:15.5px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.mcell{display:grid;gap:3px}
+.mcell span{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mcell select{font-size:15px}
+.mcell.ok select{border-color:var(--good);background:var(--good-soft)}
+.mcell.no select{border-color:var(--bad);background:var(--bad-soft)}
+.mcell .fix{font-size:13px;color:var(--bad);font-weight:600}
+.draw{padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--paper)}
+.draw svg{width:100%;max-width:520px;height:auto;background:var(--surface);border:1px solid var(--rule);border-radius:8px}
+.draw ol{margin:0;padding-left:20px;display:grid;gap:6px;max-width:68ch}
+.draw li.now{font-weight:600}
+.chip.done{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.chip.part{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.lchip{font-family:var(--f-body);font-size:13px;min-height:40px;padding:6px 10px}
+.tw{padding:12px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.tw .qtext{font-weight:700;max-width:68ch}
+.twtree{display:grid;gap:8px;font-size:14.5px}
+.twroot{font-weight:700;color:var(--muted)}
+.twb{border-left:2px solid var(--ink);margin-left:8px;padding-left:14px;display:grid;gap:8px}
+.twn{display:flex;gap:6px;align-items:center;flex-wrap:wrap;position:relative}
+.twb>.twn::before,.twb>div>.twn::before{content:"";position:absolute;left:-14px;width:12px;border-top:2px solid var(--ink);top:50%}
+.twb .twb{border-left-style:dashed;border-left-color:var(--muted)}
+.twn input{font-size:16px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
+.twn input.lab{width:150px}.twn input.num{width:74px;font-family:var(--f-mono)}
+.twn input.ok{border-color:var(--good);background:var(--good-soft)}.twn input.no{border-color:var(--bad);background:var(--bad-soft)}
+.twn .slot{font-weight:700;color:var(--book);font-size:13px}
+.twn .fixt{font-size:12.5px;color:var(--bad);font-weight:600;flex-basis:100%;padding-left:2px}
+.twnote{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.trow{grid-template-columns:minmax(0,1fr) auto}.trow .bar{grid-column:1/-1;grid-row:2}.doc{padding:16px 14px}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style></head><body>
+<header class="cover"><div class="wrap">
+  <div><div class="eyebrow" id="cfg-eyebrow"></div><h1 id="cfg-title">Exam Practice</h1></div>
+  <div class="label" aria-label="Exam details">
+    <div class="row"><span class="k">Exam</span><span id="cfg-when"></span></div>
+    <div class="row"><span class="k">Scope</span><span id="cfg-scope"></span></div>
+    <div class="row"><span class="k">Done</span><span id="cover-done">0 of 0</span></div>
+  </div>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" id="tab-practice" data-view="practice">Practice</button>
+  <button class="tab" role="tab" id="tab-learn" data-view="learn">Learn</button>
+  <button class="tab" role="tab" id="tab-progress" data-view="progress">Progress</button>
+  <button class="tab" role="tab" id="tab-diagnostic" data-view="diagnostic">Diagnostic</button>
+  <span class="spacer"></span><span class="save-state" id="save-state">Loading…</span>
+</div></nav>
+<main><div class="wrap">
+  <section class="view" id="view-practice">
+    <div class="filters">
+      <div class="field"><label for="f-set">Set</label><select id="f-set"></select></div>
+      <div class="field"><label for="f-type">Type</label><select id="f-type"><option value="all">All types</option><option value="mc">Multiple choice</option><option value="short">Short answer</option><option value="quant">Quantitative</option></select></div>
+      <div class="field"><label for="f-topic">Topic</label><select id="f-topic"></select></div>
+      <div class="field"><label for="f-show">Show</label><select id="f-show">
+        <option value="all">All questions</option><option value="todo">Not answered yet</option><option value="missed">Missed on first try</option><option value="shaky">Shaky: guesses and confident misses</option></select></div>
+      <div class="field" style="flex:0 1 auto"><span class="flabel">Confidence</span><label class="switch" for="f-conf"><input type="checkbox" id="f-conf"><span>Ask how sure I am</span></label></div>
+    </div>
+    <div class="map" id="map" aria-label="Question map"></div>
+    <div class="legend"><span class="lg-good">Full credit first try</span><span class="lg-fix">Missed, then fixed</span><span class="lg-bad">Missed or partial credit</span></div>
+    <article class="sheet" id="sheet"></article>
+  </section>
+  <section class="view" id="view-learn" hidden>
+    <h2>From your misses</h2>
+    <div class="notice">Every question you miss on the first try lands here with a short lesson and new retest questions. It clears after three right answers in a row that you were sure of, at least one of them a day or more later.</div>
+    <article class="sheet" id="misses"></article>
+    <h2>Concept sets</h2>
+    <div class="notice">Match, write or draw it out, then check. Grab paper: do each step yourself before tapping Next.</div>
+    <div class="map" id="lnav" aria-label="Concept sets"></div>
+    <article class="sheet" id="lsheet"></article>
+  </section>
+  <section class="view" id="view-progress" hidden>
+    <div class="stats" id="stats"></div>
+    <h2>By topic</h2>
+    <div class="topics" id="topics"></div>
+    <div class="cols"><div class="card" id="needs"></div><div class="card" id="strong"></div></div>
+    <div class="card" id="missed"></div>
+    <div class="card" id="shaky"></div>
+  </section>
+  <section class="view" id="view-diagnostic" hidden>
+    <div class="notice" id="diag-note"></div>
+    <div class="cols"><div class="card" id="d-ready"></div><div class="card" id="d-next"></div></div>
+    <div class="card" id="d-traps"></div>
+    <div class="card" id="d-rubric"></div>
+    <div class="card" id="d-topics"></div>
+    <div class="card" id="d-claude">
+      <h3>Written diagnostic</h3>
+      <p class="muted" style="margin:0;font-size:13.5px">Claude reads your answers and writes a short bullet diagnostic: what you have, what keeps catching you, and what to review tonight.</p>
+      <div class="actions"><button class="btn primary" id="diag-build">Write my diagnostic</button><button class="btn" id="diag-stop" hidden>Stop</button><button class="btn" id="diag-copy">Copy</button><span class="hint" id="diag-status"></span></div>
+      <div class="doc" id="diag-doc"></div>
+    </div>
+  </section>
+</div></main>
+<footer class="wrap foot" id="foot"></footer>
+<script type="application/json" id="cfg">__CONFIG__</script>
+<script type="application/json" id="qdata">__DATA__</script>
+<script type="application/json" id="ldata">__LEARN__</script>
+<script>
+{
+const DATA = JSON.parse(document.getElementById("qdata").textContent);
+const Q = DATA.items.filter(q => !q.retired);
+const TOPICS = DATA.topics;
+const TNAME = Object.fromEntries(TOPICS.map(t => [t.id, t.name]));
+const IDX = Object.fromEntries(Q.map((q, i) => [q.id, i]));
+const CFG = JSON.parse(document.getElementById("cfg").textContent);
+const LS = CFG.storageKey;
+const SET_LABEL = Object.fromEntries(CFG.sets);
+const DAY = 86400000;
+const TYPE_LABEL = { mc: "Multiple choice", short: "Short answer", quant: "Quantitative" };
+function qtype(q) { return q.type || "mc"; }
+function qpts(q) { return q.points || (qtype(q) === "quant" ? q.parts.reduce((s, p) => s + p.points, 0) : 1); }
+function scored(a) { return !!a && a.firstPts != null; }
+const ST_LABEL = { strong: "Strong", build: "Building", help: "Needs help", none: "Not started" };
+const $ = s => document.querySelector(s);
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "text") n.textContent = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : String(c));
+  return n;
+}
+// S.attempts[id] = {first, firstChoice, choice, r, n, t, fixed}
+let S = { attempts: {}, cur: Q[0].id, diag: null, diagT: null, t: 0, learn: {}, settings: { conf: true, t: 0 }, x: {} };
+let C = {}; // comments: { id: { item, kind, text, ans, t, status, reply, replyT } }
+const LEARN = JSON.parse(document.getElementById("ldata").textContent);
+let curSet = LEARN.length ? LEARN[0].id : null;
+let filter = { set: "all", topic: "all", show: "all", type: "all" };
+let store = null, sample = null;
+function lsGet() { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } }
+function lsSet() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+function setSaveState(t) { $("#save-state").textContent = t; }
+function persist() { S.t = Date.now(); lsSet(); if (store) store.save(); else setSaveState("Saved in this browser"); renderCover(); }
+
+const confPick = {}, redo = {}, drafts = {}, gradeDraft = {}, gradeRun = {};
+function confOn() { return !S.settings || S.settings.conf !== false; }
+function record(q, choice) {
+  const right = choice === q.answer;
+  const a = S.attempts[q.id];
+  if (!a) S.attempts[q.id] = { t0: Date.now(), first: right ? "correct" : "incorrect", firstChoice: choice, choice, r: right ? "correct" : "incorrect", n: 1, t: Date.now(), firstPts: right ? 1 : 0, pts: right ? 1 : 0, max: 1, firstConf: confOn() ? (confPick[q.id] || null) : null };
+  else S.attempts[q.id] = { ...a, choice, r: right ? "correct" : "incorrect", n: (a.n || 1) + 1, t: Date.now(), pts: right ? 1 : 0 };
+  persist();
+}
+function isShaky(a) { return scored(a) && ((a.firstConf === "guess" && a.first === "correct") || (a.firstConf === "sure" && a.first !== "correct")); }
+function confRow(q) {
+  if (!confOn() || S.attempts[q.id]) return null;
+  const row = el("div", { class: "conf", role: "group", "aria-label": "How sure are you?" }, el("span", { class: "cl" }, "How sure?"));
+  [["guess", "Guessing"], ["unsure", "Unsure"], ["sure", "Sure"]].forEach(([k, lab]) => {
+    const b = el("button", { type: "button", "aria-pressed": confPick[q.id] === k ? "true" : "false", onclick: () => { confPick[q.id] = k; row.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); } }, lab);
+    row.append(b);
+  });
+  return row;
+}
+function needConf(q, hint) {
+  if (confOn() && !S.attempts[q.id] && !confPick[q.id]) { hint.textContent = "Tap how sure you are first (or switch Confidence off above)."; return true; }
+  return false;
+}
+function confNote(a) {
+  if (!scored(a)) return null;
+  if (a.firstConf === "sure" && a.first !== "correct") return el("div", { class: "cnote" }, "Confident miss. These are the errors most likely to come back, so it's saved under Shaky. Redo it tomorrow.");
+  if (a.firstConf === "guess" && a.first === "correct") return el("div", { class: "cnote" }, "Right, but you guessed. It's saved under Shaky; count it as not solid yet.");
+  return null;
+}
+// ----- cross-out (right-click on a computer, press and hold on a phone) -----
+let lastLP = 0;
+function xOf(id) { return (S.x && S.x[id] && S.x[id].l) || []; }
+function toggleX(q, k, lab, inp) {
+  S.x = S.x || {};
+  const s = new Set(xOf(q.id)); const on = !s.has(k);
+  if (on) s.add(k); else s.delete(k);
+  S.x[q.id] = { l: [...s], t: Date.now() };
+  lab.classList.toggle("is-x", on);
+  if (on && inp.checked) inp.checked = false;
+  S.t = Date.now(); lsSet(); if (store) store.save(true);
+}
+function wireX(q, k, lab, inp) {
+  let timer = null, sx = 0, sy = 0, suppress = false;
+  const cancel = () => { clearTimeout(timer); timer = null; };
+  lab.addEventListener("contextmenu", e => { e.preventDefault(); if (Date.now() - lastLP < 900) return; toggleX(q, k, lab, inp); });
+  lab.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return;
+    sx = e.clientX; sy = e.clientY; cancel();
+    timer = setTimeout(() => { timer = null; lastLP = Date.now(); suppress = true; setTimeout(() => { suppress = false; }, 900); toggleX(q, k, lab, inp); try { navigator.vibrate && navigator.vibrate(12); } catch (err) {} }, 450);
+  });
+  lab.addEventListener("pointermove", e => { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancel(); });
+  lab.addEventListener("pointerup", cancel); lab.addEventListener("pointercancel", cancel); lab.addEventListener("pointerleave", cancel);
+  lab.addEventListener("click", e => { if (suppress) { e.preventDefault(); e.stopPropagation(); suppress = false; } }, true);
+  inp.addEventListener("change", () => { if (inp.checked && xOf(q.id).includes(k)) toggleX(q, k, lab, inp); });
+}
+// ----- written answers: scoring -----
+function parseNum(v) {
+  if (v == null) return NaN; let s = String(v).trim().replace(/[\s,$]/g, "").replace(/\u2212/g, "-"); if (!s) return NaN;
+  const pc = s.endsWith("%"); if (pc) s = s.slice(0, -1);
+  let x; if (s.includes("/")) { const [a, b] = s.split("/"); x = parseFloat(a) / parseFloat(b); } else x = parseFloat(s);
+  return pc ? x / 100 : x;
+}
+function numOk(p, v) {
+  const x = parseNum(v); if (isNaN(x) || typeof p.answer !== "number") return false;
+  const tol = p.tol != null ? p.tol : Math.max(0.005, Math.abs(p.answer) * 0.01);
+  if (Math.abs(x - p.answer) <= tol) return true;
+  if (p.unit !== "$" && Math.abs(p.answer) <= 1 && Math.abs(x) > 1 && Math.abs(x) <= 100 && Math.abs(x / 100 - p.answer) <= tol) return true;
+  return false;
+}
+function pkind(p) { return p.kind || (typeof p.answer === "number" ? "number" : "text"); }
+function rpts(r) { return (r || []).reduce((s, x) => s + (x.pts || 0), 0); }
+function autoHits(q, a) {
+  if (qtype(q) === "short") return (q.rubric || []).map(() => false);
+  const h = {};
+  q.parts.forEach(p => { const ok = pkind(p) === "number" && numOk(p, (a.vals || {})[p.label]); h[p.label] = (p.rubric || [{ pts: p.points }]).map(() => ok); });
+  return h;
+}
+function scoreHits(q, hits) {
+  if (qtype(q) === "short") return (q.rubric || []).reduce((s, r, i) => s + (hits && hits[i] ? r.pts : 0), 0);
+  return q.parts.reduce((s, p) => s + (p.rubric || [{ pts: p.points }]).reduce((u, r, i) => u + ((hits && hits[p.label] && hits[p.label][i]) ? r.pts : 0), 0), 0);
+}
+function commitScore(q, hits, by, fb) {
+  const a = S.attempts[q.id]; const pts = scoreHits(q, hits), max = qpts(q), ok = pts >= max - 1e-9;
+  const upd = { ...a, hits, pts, max, r: ok ? "correct" : "incorrect", graded: true, by: by || a.by || "self", t: Date.now() };
+  if (fb !== undefined) upd.fb = fb;
+  if (a.firstPts == null || (a.n || 1) === 1) { upd.firstPts = pts; upd.first = ok ? "correct" : "incorrect"; }
+  S.attempts[q.id] = upd; delete gradeDraft[q.id]; persist();
+}
+function submitAnswer(q, extra) {
+  const a = S.attempts[q.id];
+  const base = a ? { ...a, n: (a.n || 1) + 1 } : { t0: Date.now(), n: 1, firstConf: confOn() ? (confPick[q.id] || null) : null, firstPts: null };
+  S.attempts[q.id] = { ...base, ...extra, graded: false, fb: null, by: null, t: Date.now() };
+  redo[q.id] = false; delete drafts[q.id]; delete gradeDraft[q.id];
+  const hits = autoHits(q, S.attempts[q.id]);
+  const needsClaude = qtype(q) === "short" || q.parts.some(p => pkind(p) === "text");
+  if (!needsClaude) commitScore(q, hits, "auto");
+  else { S.attempts[q.id].hits = hits; persist(); if (sample) claudeGrade(q); }
+  renderPractice();
+}
+function jsonFrom(text) { const i = text.indexOf("{"), j = text.lastIndexOf("}"); if (i < 0 || j < i) throw new Error("no json"); return JSON.parse(text.slice(i, j + 1)); }
+async function claudeGrade(q) {
+  const a = S.attempts[q.id]; if (!a || !sample) return;
+  gradeRun[q.id] = "Claude is grading against the rubric…"; if (S.cur === q.id) renderPractice();
+  let prompt;
+  if (qtype(q) === "short") {
+    prompt = `You are a strict, fair grader for one question on a ${CFG.gradeContext}. Grade ONLY by the rubric. Give a rubric line credit only if the student's answer clearly states that idea, in any wording. Vague, missing or wrong means no credit. Do not reward ideas outside the rubric, and do not penalize spelling.
+
+${q.setup ? "Setup: " + q.setup + "\n" : ""}Question: ${q.stem}
+Rubric:
+${q.rubric.map((r, i) => (i + 1) + ". (" + r.pts + " pt) " + r.text).join("\n")}
+Model answer: ${q.model}
+
+Student answer: ${a.text}
+
+Reply with JSON only, no other text: {"hits":[one true/false per rubric line, in order],"feedback":"2 or 3 short lines starting with '- ': what earned credit, what was missing, and the one sentence that would have earned full credit. No em dashes."}`;
+  } else {
+    const tp = q.parts.filter(p => pkind(p) === "text");
+    prompt = `You are a strict, fair grader for the written parts of one problem on a ${CFG.gradeContext}. Grade ONLY by each part's rubric. Credit a rubric line only if the student's answer clearly states it.
+
+Problem: ${q.title || ""}
+${q.setup}
+
+${tp.map(p => `Part ${p.label}: ${p.stem}
+Rubric:
+${(p.rubric || []).map((r, i) => (i + 1) + ". (" + r.pts + " pt) " + r.text).join("\n")}
+Key: ${p.answer}
+Student answer: ${(a.vals || {})[p.label] || "(blank)"}`).join("\n\n")}
+
+Reply with JSON only, no other text: {"hits":{${tp.map(p => '"' + p.label + '":[true/false per rubric line]').join(",")}},"feedback":"2 or 3 short lines starting with '- ' on the written parts. No em dashes."}`;
+  }
+  try {
+    const { text } = await sample(prompt, { modelTier: "default", cache: false });
+    const res = jsonFrom(text);
+    const cur = S.attempts[q.id]; if (!cur || cur.t !== a.t) return;
+    let hits;
+    if (qtype(q) === "short") hits = (q.rubric || []).map((_, i) => !!(res.hits || [])[i]);
+    else { hits = { ...(cur.hits || {}) }; q.parts.forEach(p => { if (pkind(p) === "text") hits[p.label] = (p.rubric || []).map((_, i) => !!((res.hits || {})[p.label] || [])[i]); }); }
+    delete gradeRun[q.id];
+    commitScore(q, hits, "claude", res.feedback || "");
+  } catch (e) {
+    gradeRun[q.id] = e?.code === "not_granted" ? "Claude isn't allowed for this page. Grade yourself with the rubric below." : "Claude couldn't grade this one. Tick the rubric lines your answer hit, then save.";
+  }
+  if (S.cur === q.id && currentView() === "practice") renderPractice();
+}
+function chipClass(q) {
+  const a = S.attempts[q.id];
+  if (!scored(a)) return "";
+  if (a.first === "correct") return "s-good";
+  return a.r === "correct" ? "s-fix" : "s-bad";
+}
+function visibleQs() {
+  return Q.filter(q => (filter.set === "all" || q.set === filter.set) && (filter.topic === "all" || q.topic === filter.topic) && (filter.type === "all" || qtype(q) === filter.type) &&
+    (filter.show === "all" || (filter.show === "todo" && !scored(S.attempts[q.id])) || (filter.show === "missed" && scored(S.attempts[q.id]) && S.attempts[q.id].first !== "correct") || (filter.show === "shaky" && isShaky(S.attempts[q.id]))));
+}
+function renderCover() {
+  const n = Q.filter(q => scored(S.attempts[q.id])).length;
+  $("#cover-done").textContent = n + " of " + Q.length + " answered";
+}
+function renderFilters() {
+  const sel = $("#f-topic");
+  sel.replaceChildren(el("option", { value: "all", text: "All topics" }), ...TOPICS.map(t => el("option", { value: t.id, text: t.name })));
+  sel.value = filter.topic; $("#f-set").value = filter.set; $("#f-show").value = filter.show; $("#f-type").value = filter.type; $("#f-conf").checked = confOn();
+}
+function renderMap() {
+  const vis = visibleQs();
+  $("#map").replaceChildren(...vis.map(q => el("button", { class: "chip " + chipClass(q) + (q.id === S.cur ? " current" : ""), "aria-label": "Question " + q.id, onclick: () => openQ(q.id) }, q.id)));
+}
+function openQ(id) { S.cur = id; lsSet(); if (store) store.save(true); renderPractice(); scrollToSheet(); }
+function scrollToSheet() { const s = $("#sheet"); if (s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: "start" }); }
+
+function renderPractice() {
+  const vis = visibleQs();
+  renderMap();
+  const sheet = $("#sheet");
+  if (!vis.length) { sheet.replaceChildren(el("div", { class: "empty" }, filter.show === "missed" ? "No first-try misses in this view." : filter.show === "shaky" ? "Nothing shaky yet. Shaky means a right answer you guessed or a miss you were sure about." : "Nothing left in this view. Pick another filter.")); return; }
+  let q = Q[IDX[S.cur]];
+  if (!q || !vis.includes(q)) { q = vis[0]; S.cur = q.id; renderMap(); }
+  const pos = vis.indexOf(q);
+  const a = S.attempts[q.id];
+  const ty = qtype(q), P = qpts(q);
+  const head = el("div", { class: "sheet-head" },
+    el("div", { class: "meta" }, el("span", { class: "qno" }, q.id), el("span", { class: "pill pts" }, P + (P === 1 ? " pt" : " pts")), el("span", { class: "pill" }, TYPE_LABEL[ty]), el("span", { class: "pill" }, TNAME[q.topic] || q.topic), el("span", { class: "pill" }, SET_LABEL[q.set] || q.set), el("span", { class: "pill src" }, q.source)),
+    ty === "quant" && q.title ? el("div", { class: "stem" }, q.title) : null,
+    q.setup ? el("div", { class: "setup" }, q.setup) : null,
+    ty !== "quant" ? el("div", { class: "stem" }, q.stem + (ty === "short" && q.length ? " (" + q.length + ")" : "")) : null);
+  const body = el("div", { class: "body" });
+  if (ty === "mc") buildMC(q, a, body); else if (ty === "short") buildShort(q, a, body); else buildQuant(q, a, body);
+  const explainBox = el("div", { class: "explain" });
+  const nav = el("div", { class: "nav" },
+    el("button", { class: "btn", disabled: pos <= 0, onclick: () => openQ(vis[pos - 1].id) }, "← Previous"),
+    el("span", { class: "hint" }, (pos + 1) + " of " + vis.length + " in this view"),
+    el("button", { class: "btn primary", disabled: pos >= vis.length - 1, onclick: () => openQ(vis[pos + 1].id) }, "Next →"));
+  sheet.replaceChildren(head, body, explainBox, commentBox(q.id), nav);
+  renderExplain(q, explainBox);
+}
+function buildMC(q, a, body) {
+  const name = "opt-" + q.id;
+  const opts = el("div", { class: "opts", role: "radiogroup" });
+  const xs = xOf(q.id);
+  ["a", "b", "c", "d"].forEach(k => {
+    const chosen = a && a.choice === k;
+    let cls = "";
+    if (a) { if (k === q.answer && a.r === "correct") cls = " is-right"; else if (chosen && a.r !== "correct") cls = " is-wrong"; }
+    if (xs.includes(k)) cls += " is-x";
+    const inp = el("input", { type: "radio", name, id: name + k, value: k, checked: chosen });
+    const lab = el("label", { class: "opt" + cls, for: name + k, title: "Right-click (or press and hold) to cross out" }, inp, el("span", { class: "lt" }, k + "."), el("span", {}, q.options[k]));
+    wireX(q, k, lab, inp);
+    opts.append(lab);
+  });
+  const hint = el("span", { class: "hint" });
+  const check = el("button", { class: "btn primary", onclick: () => {
+    const v = opts.querySelector("input:checked");
+    if (!v) { hint.textContent = "Pick an answer first."; return; }
+    if (needConf(q, hint)) return;
+    record(q, v.value); renderPractice();
+  } }, a ? (a.r === "correct" ? "Check again" : "Try again") : "Check");
+  body.append(confRow(q), opts, el("div", { class: "xtip" }, "Right-click an option (or press and hold on a phone) to cross it out."),
+    el("div", { class: "actions" }, check, a && a.r !== "correct" ? el("button", { class: "btn ghost", onclick: () => { reveal[q.id] = true; renderPractice(); } }, "Show the answer") : null, hint));
+  if (a) { body.append(resultBox(q, a)); const cn = confNote(a); if (cn) body.append(cn); }
+}
+function rubricList(lines, hits, onchange, disabled) {
+  return el("div", { class: "rubric" }, ...lines.map((r, i) => {
+    const cb = el("input", { type: "checkbox", checked: !!hits[i], disabled });
+    const row = el("label", { class: "rline" + (hits[i] ? " hit" : "") }, cb, el("span", { class: "rp" }, "+" + r.pts), el("span", {}, r.text));
+    cb.addEventListener("change", () => { row.classList.toggle("hit", cb.checked); onchange(i, cb.checked); });
+    return row;
+  }));
+}
+function gradeHeader(q, a) {
+  const P = qpts(q);
+  if (gradeRun[q.id]) return el("div", { class: "hint", role: "status" }, gradeRun[q.id]);
+  if (!a.graded) return el("div", { class: "hint" }, "Tick each rubric line your answer hit, then save your score.");
+  const ok = a.r === "correct";
+  return el("div", {}, el("div", { class: "verdict" }, el("span", { class: "score" }, a.pts + " / " + P), "  ", ok ? "Full credit" : "Partial credit"),
+    el("div", { class: "hint" }, a.by === "claude" ? "Graded by Claude against the rubric. Check the ticks; change any you disagree with." : a.by === "auto" ? "Numbers checked automatically. Tick a setup line if your setup was right." : "Self-graded with the rubric."),
+    (a.n || 1) > 1 && a.firstPts != null ? el("div", { class: "hint" }, "First try: " + a.firstPts + " / " + P) : null);
+}
+function saveRow(q, a, extra) {
+  const draft = gradeDraft[q.id];
+  return el("div", { class: "actions" },
+    el("button", { class: "btn primary", disabled: a.graded && !draft, onclick: () => { commitScore(q, draft || a.hits, a.graded && draft ? "self" : (a.by || "self")); renderPractice(); } }, a.graded ? "Update score" : "Save score"),
+    el("button", { class: "btn", onclick: () => { redo[q.id] = true; renderPractice(); } }, qtype(q) === "short" ? "Write a new answer" : "Try again"),
+    sample && !gradeRun[q.id] && a.by !== "claude" && (qtype(q) === "short" || q.parts.some(p => pkind(p) === "text")) ? el("button", { class: "btn ghost", onclick: () => claudeGrade(q) }, "Grade with Claude") : null, ...(extra || []));
+}
+function buildShort(q, a, body) {
+  if (!a || redo[q.id]) {
+    const ta = el("textarea", { class: "ans", placeholder: "Write your answer the way you would on the exam (" + (q.length || "2–3 sentences") + ").", "aria-label": "Your answer" });
+    ta.value = drafts[q.id] || ""; ta.addEventListener("input", () => { drafts[q.id] = ta.value; });
+    const hint = el("span", { class: "hint" });
+    body.append(confRow(q), ta, el("div", { class: "actions" },
+      el("button", { class: "btn primary", onclick: () => {
+        const text = ta.value.trim();
+        if (!text) { hint.textContent = "Write something first, even a rough answer. Trying first is what makes the feedback stick."; return; }
+        if (needConf(q, hint)) return;
+        submitAnswer(q, { text });
+      } }, a ? "Submit new answer" : "Submit"),
+      a ? el("button", { class: "btn ghost", onclick: () => { redo[q.id] = false; renderPractice(); } }, "Cancel") : null, hint));
+    return;
+  }
+  const hits = gradeDraft[q.id] || a.hits || q.rubric.map(() => false);
+  const box = el("div", { class: "result " + (a.graded ? (a.r === "correct" ? "r-correct" : "r-incorrect") : "") });
+  box.append(gradeHeader(q, a));
+  if (a.fb) box.append(el("div", { class: "fb" }, a.fb));
+  body.append(el("div", { class: "sec-t" }, "Your answer"), el("div", { class: "mine" }, a.text), box,
+    el("div", { class: "sec-t" }, "Rubric (" + qpts(q) + " pts)"),
+    rubricList(q.rubric, hits, (i, v) => { const d = gradeDraft[q.id] || [...hits]; d[i] = v; gradeDraft[q.id] = d; renderPractice(); }, !!gradeRun[q.id]),
+    saveRow(q, a),
+    el("div", { class: "sec-t" }, "Full-credit answer"), el("div", { class: "model" }, q.model),
+    (q.common_errors || []).length ? el("div", {}, el("div", { class: "sec-t" }, "Common mistakes"), el("ul", { style: "margin:4px 0 0;padding-left:18px" }, ...q.common_errors.map(c => el("li", {}, c)))) : null);
+  const cn = confNote(a); if (cn) body.append(cn);
+}
+function buildQuant(q, a, body) {
+  const editing = !a || redo[q.id];
+  const prev = (a && a.vals) || {};
+  const inputs = {};
+  const hits = (a && (gradeDraft[q.id] || a.hits)) || {};
+  const showSol = a && !editing && (reveal[q.id] || a.r === "correct" || a.graded && a.by !== "auto" || (a.n || 1) > 1);
+  const parts = el("div", { style: "display:grid;gap:14px" }, ...q.parts.map(p => {
+    const kd = pkind(p);
+    const wrap = el("div", { class: "part" }, el("div", { class: "pstem" }, "(" + p.label + ") " + p.stem + " (" + p.points + (p.points === 1 ? " pt)" : " pts)")));
+    if (editing) {
+      const inp = kd === "number" ? el("input", { class: "pv", type: "text", inputmode: "decimal", autocomplete: "off", placeholder: p.unit === "$" ? "e.g. 42.50" : "e.g. 0.35 or 35%", "aria-label": "Answer to part " + p.label }) : el("textarea", { class: "ans sm", placeholder: "Your answer", "aria-label": "Answer to part " + p.label });
+      inp.value = (drafts[q.id] || {})[p.label] ?? prev[p.label] ?? "";
+      inp.addEventListener("input", () => { drafts[q.id] = { ...(drafts[q.id] || {}), [p.label]: inp.value }; });
+      inputs[p.label] = inp;
+      wrap.append(el("div", { class: "pin" }, p.unit === "$" ? el("span", {}, "$") : null, inp));
+    } else {
+      const v = prev[p.label] || "";
+      if (kd === "number") {
+        const ok = numOk(p, v);
+        wrap.append(el("div", { class: "pin" }, el("input", { class: "pv " + (ok ? "ok" : "no"), value: v || "(blank)", readonly: true, "aria-label": "Your answer to part " + p.label }), el("span", { class: "hint" }, ok ? "Correct" : showSol ? "Answer: " + (p.unit === "$" ? "$" : "") + p.answer : "Not right yet")));
+      } else wrap.append(el("div", { class: "mine" }, v || "(blank)"), showSol ? el("div", { class: "hint" }, "Key: " + p.answer) : null);
+      const h = hits[p.label] || (p.rubric || []).map(() => false);
+      wrap.append(rubricList(p.rubric || [{ pts: p.points, text: "Correct answer" }], h, (i, val) => { const d = JSON.parse(JSON.stringify(gradeDraft[q.id] || a.hits || {})); d[p.label] = [...(d[p.label] || h)]; d[p.label][i] = val; gradeDraft[q.id] = d; renderPractice(); }, !!gradeRun[q.id]));
+      if (showSol) wrap.append(el("div", { class: "model" }, p.solution));
+    }
+    return wrap;
+  }));
+  if (editing) {
+    const hint = el("span", { class: "hint" });
+    body.append(confRow(q), el("div", { class: "hint" }, "Work it on paper, then enter each answer. Probabilities as decimals or percents; fractions like 3/8 work too."), parts, el("div", { class: "actions" },
+      el("button", { class: "btn primary", onclick: () => {
+        const vals = {}; let any = false;
+        q.parts.forEach(p => { vals[p.label] = inputs[p.label].value.trim(); if (vals[p.label]) any = true; });
+        if (!any) { hint.textContent = "Enter at least one answer first."; return; }
+        if (needConf(q, hint)) return;
+        submitAnswer(q, { vals });
+      } }, a ? "Check again" : "Check"),
+      a ? el("button", { class: "btn ghost", onclick: () => { redo[q.id] = false; renderPractice(); } }, "Cancel") : null, hint));
+    return;
+  }
+  const box = el("div", { class: "result " + (a.graded ? (a.r === "correct" ? "r-correct" : "r-incorrect") : "") }, gradeHeader(q, a));
+  if (a.fb) box.append(el("div", { class: "fb" }, a.fb));
+  body.append(box, parts, saveRow(q, a, [!showSol ? el("button", { class: "btn ghost", onclick: () => { reveal[q.id] = true; renderPractice(); } }, "Show solutions") : null]));
+  const cn = confNote(a); if (cn) body.append(cn);
+}
+const reveal = {};
+function resultBox(q, a) {
+  const ok = a.r === "correct";
+  const b = el("div", { class: "result " + (ok ? "r-correct" : "r-incorrect") });
+  if (ok) {
+    b.append(el("div", { class: "verdict" }, a.first === "correct" ? "Correct" : "Correct now (missed on your first try with " + a.firstChoice + ")"));
+    b.append(el("div", { class: "why" }, q.explanation));
+    if (a.first !== "correct" && q.why[a.firstChoice]) b.append(el("div", { class: "why" }, el("b", {}, "Why " + a.firstChoice + " was wrong: "), q.why[a.firstChoice]));
+  } else {
+    b.append(el("div", { class: "verdict" }, "Not quite"));
+    if (q.trap && q.trap[a.choice]) b.append(el("div", {}, el("span", { class: "trap" }, "Trap: " + q.trap[a.choice])));
+    b.append(el("div", { class: "why" }, el("b", {}, "Why " + a.choice + " is wrong: "), q.why[a.choice] || ""));
+    if (reveal[q.id]) b.append(el("div", { class: "why" }, el("b", {}, "Answer: " + q.answer + ". "), q.explanation));
+    else b.append(el("div", { class: "hint" }, "Pick again and check, or show the answer."));
+    const pool = Q.filter(x => x.topic === q.topic && x.id !== q.id && !S.attempts[x.id]); const sib = pool.find(x => x.set === "extra") || pool[0];
+    if (sib) b.append(el("div", {}, el("button", { class: "linkbtn", onclick: () => { filter = { set: "all", topic: "all", show: "all", type: "all" }; renderFilters(); openQ(sib.id); } }, "Try a similar question (" + sib.id + ")")));
+  }
+  return b;
+}
+function renderExplain(q, box) {
+  if (!sample) { box.hidden = true; return; }
+  const out = el("div", { class: "out" });
+  const stop = el("button", { class: "btn ghost", hidden: true }, "Stop");
+  let ctl = null; stop.onclick = () => ctl?.abort();
+  const go = el("button", { class: "btn", onclick: async () => {
+    go.disabled = true; stop.hidden = false; out.textContent = "Thinking…"; ctl = new AbortController();
+    const a = S.attempts[q.id];
+    const ty = qtype(q);
+    const mine = !a ? "not answered yet" : ty === "mc" ? "first pick " + a.firstChoice + ", latest pick " + a.choice + " (" + a.r + ")" : ty === "short" ? "her answer: " + a.text + (scored(a) ? " (scored " + a.pts + "/" + qpts(q) + ")" : "") : "her answers: " + q.parts.map(p => p.label + ") " + ((a.vals || {})[p.label] || "blank")).join("; ") + (scored(a) ? " (scored " + a.pts + "/" + qpts(q) + ")" : "");
+    const body = ty === "mc" ? `Question: ${q.stem}
+Options: a) ${q.options.a} | b) ${q.options.b} | c) ${q.options.c} | d) ${q.options.d}
+Answer: ${q.answer}. Key: ${q.explanation}` : ty === "short" ? `Question: ${q.stem}
+Rubric: ${q.rubric.map(r => "(" + r.pts + ") " + r.text).join("; ")}
+Model answer: ${q.model}` : `Problem: ${q.title || ""}
+${q.parts.map(p => p.label + ") " + p.stem + " Answer: " + p.answer + ". Solution: " + p.solution).join("\n")}`;
+    const prompt = `You are tutoring a student for ${CFG.examLabel}. Teach this question so she can get its cousins right.
+Format: bullet notes only, no paragraphs. Headed groups: "The big idea" (which framework this sits in), "Why the answer is right", "The trap" (why tempting wrong answers tempt), "How to spot it on the exam". Use the question's own numbers. If she missed it, start with what went wrong. Under 200 words. No em dashes.
+
+${q.id} (${TNAME[q.topic]}; source ${q.source})
+${q.setup ? "Setup: " + q.setup + "\n" : ""}${body}
+Her answers: ${mine}`;
+    try { await sample(prompt, { signal: ctl.signal, modelTier: "default", onText: ({ text }) => { out.textContent = text; } }); }
+    catch (e) { out.textContent = e?.text || ""; if (e?.code !== "cancelled") out.append(el("div", { class: "hint" }, e?.code === "not_granted" ? "Claude isn't allowed for this page." : "Couldn't get an explanation right now.")); }
+    finally { go.disabled = false; stop.hidden = true; }
+  } }, "Explain this question");
+  box.replaceChildren(el("div", { class: "actions" }, go, stop, el("span", { class: "hint" }, "Bullet-note walkthrough using your answers")), out);
+}
+
+function ptsOf(qs) { const d = qs.filter(q => scored(S.attempts[q.id])); return { got: d.reduce((s, q) => s + S.attempts[q.id].firstPts, 0), max: d.reduce((s, q) => s + qpts(q), 0), n: d.length }; }
+function topicStats(id) {
+  const qs = Q.filter(q => q.topic === id);
+  const done = qs.filter(q => scored(S.attempts[q.id]));
+  const first = done.filter(q => S.attempts[q.id].first === "correct").length;
+  const pp = ptsOf(qs);
+  const mastery = pp.max ? pp.got / pp.max : null;
+  let st = "none";
+  if (done.length) st = mastery >= 0.8 && done.length >= Math.min(3, qs.length) ? "strong" : mastery < 0.6 ? "help" : "build";
+  return { total: qs.length, done: done.length, first, mastery, st, got: pp.got, max: pp.max };
+}
+function stat(n, l) { return el("div", { class: "stat" }, el("div", { class: "n" }, n), el("div", { class: "l" }, l)); }
+function pct(x) { return x == null ? "–" : Math.round(100 * x) + "%"; }
+function goFilter(f) { filter = { set: "all", topic: "all", show: "all", type: "all", ...f }; renderFilters(); go("practice"); }
+
+function renderProgress() {
+  const done = Q.filter(q => scored(S.attempts[q.id]));
+  const all = ptsOf(Q), nowPts = done.reduce((s, q) => s + (S.attempts[q.id].pts ?? S.attempts[q.id].firstPts), 0);
+  const pred = Q.filter(q => q.set === "predicted"), pp = ptsOf(pred), predMax = pred.reduce((s, q) => s + qpts(q), 0);
+  $("#stats").replaceChildren(stat(done.length + "/" + Q.length, "questions answered"), stat(all.max ? pct(all.got / all.max) : "–", "of points earned on first try"), stat(all.max ? pct(nowPts / all.max) : "–", "of points now, after retries"), stat(pp.max ? pp.got + "/" + pp.max : "–", "predicted exam, first try (" + pp.max + " of " + predMax + " pts attempted)"));
+  const rows = TOPICS.map(t => ({ ...t, ...topicStats(t.id) }));
+  $("#topics").replaceChildren(...rows.map(r => {
+    const w = r.mastery == null ? 0 : Math.round(r.mastery * 100);
+    const color = r.st === "strong" ? "good" : r.st === "help" ? "bad" : r.st === "build" ? "warn" : "";
+    return el("button", { class: "trow", onclick: () => goFilter({ topic: r.id }) },
+      el("div", {}, el("div", { class: "tname" }, r.name), el("div", { class: "tsub" }, r.done + " of " + r.total + " answered" + (r.mastery != null ? " · " + r.got + "/" + r.max + " pts first try" : ""))),
+      el("div", { class: "bar", "aria-hidden": "true" }, el("i", { class: color, style: "width:" + w + "%" })),
+      el("span", { class: "status st-" + r.st }, ST_LABEL[r.st]));
+  }));
+  const needs = rows.filter(r => r.st === "help" || r.st === "build").sort((a, b) => a.mastery - b.mastery);
+  const strong = rows.filter(r => r.st === "strong");
+  $("#needs").replaceChildren(el("h3", {}, "What you need help with"), needs.length ? el("ul", {}, ...needs.map(r => el("li", {}, el("button", { class: "linkbtn", onclick: () => goFilter({ topic: r.id }) }, r.name), " · " + pct(r.mastery) + " first try"))) : el("p", { class: "muted", style: "margin:0" }, done.length ? "No weak topics so far." : "Answer a few questions and your weak spots show up here."));
+  $("#strong").replaceChildren(el("h3", {}, "What you're good at"), strong.length ? el("ul", {}, ...strong.map(r => el("li", {}, r.name + " · " + pct(r.mastery) + " first try"))) : el("p", { class: "muted", style: "margin:0" }, "A topic counts as strong at 80% of points on the first try, with at least 3 answered."));
+  const shaky = Q.filter(q => isShaky(S.attempts[q.id]));
+  const cm = shaky.filter(q => S.attempts[q.id].firstConf === "sure"), lg = shaky.filter(q => S.attempts[q.id].firstConf === "guess");
+  const qlink = q => el("li", {}, el("button", { class: "linkbtn", onclick: () => { goFilter({}); openQ(q.id); } }, q.id), " " + trunc(q.stem || q.title || "", 70));
+  $("#shaky").replaceChildren(el("h3", {}, "Shaky: redo these tomorrow"),
+    el("p", { class: "muted", style: "margin:0;font-size:13.5px" }, confOn() ? "Confident misses come back most often, and lucky guesses look like knowledge but aren't. Both get a second look." : "Confidence ratings are off. Switch them on in Practice to fill this in."),
+    cm.length ? el("div", {}, el("b", {}, "Misses you were sure about"), el("ul", {}, ...cm.map(qlink))) : null,
+    lg.length ? el("div", {}, el("b", {}, "Right, but guessed"), el("ul", {}, ...lg.map(qlink))) : null,
+    !cm.length && !lg.length && confOn() ? el("p", { class: "muted", style: "margin:0" }, "Nothing shaky yet.") : null,
+    shaky.length ? el("div", {}, el("button", { class: "linkbtn", onclick: () => goFilter({ show: "shaky" }) }, "Practice the shaky set")) : null);
+  const missed = done.filter(q => S.attempts[q.id].r !== "correct").sort((a, b) => S.attempts[b.id].t - S.attempts[a.id].t);
+  $("#missed").replaceChildren(el("h3", {}, "Still wrong, retry these"), missed.length ? el("ul", {}, ...missed.map(q => el("li", {}, el("button", { class: "linkbtn", onclick: () => { goFilter({}); openQ(q.id); } }, q.id), " " + trunc(q.stem || q.title || "", 80)))) : el("p", { class: "muted", style: "margin:0" }, "Nothing left wrong."));
+}
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function trunc(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+function trapList() {
+  const m = {};
+  for (const q of Q) { const a = S.attempts[q.id]; if (qtype(q) !== "mc" || !scored(a) || a.first === "correct") continue; const lab = cap((q.trap && q.trap[a.firstChoice]) || "Other slip"); (m[lab] = m[lab] || []).push(q); }
+  return Object.entries(m).sort((x, y) => y[1].length - x[1].length);
+}
+function renderDiagnostic() {
+  const done = Q.filter(q => scored(S.attempts[q.id]));
+  const pred = Q.filter(q => q.set === "predicted"), pdone = pred.filter(q => scored(S.attempts[q.id]));
+  const ppx = ptsOf(pred);
+  $("#diag-note").textContent = done.length ? "This page updates every time you answer. It counts your FIRST try on each question, the way the exam will." : "Answer some questions and this fills in. It counts your first try on each question, the way the exam will.";
+  const rows = TOPICS.map(t => ({ ...t, ...topicStats(t.id) }));
+  const est = ppx.max ? ppx.got / ppx.max : null;
+  $("#d-ready").replaceChildren(el("h3", {}, "Where you stand"),
+    el("div", { class: "stat", style: "border:0;padding:0" }, el("div", { class: "n" }, est == null ? "–" : pct(est)), el("div", { class: "l" }, "of points on the predicted exam, first try (" + pdone.length + " of " + pred.length + " questions done)")),
+    el("p", { class: "muted", style: "margin:0;font-size:13.5px" }, pdone.length < pred.length ? "Finish the predicted exam in order for the truest read. Then use Targeted practice on your weakest topics." : "You've finished the predicted exam. Use Targeted practice on the topics below that aren't Strong."));
+  const weak = rows.filter(r => r.st === "help" || r.st === "build").sort((a, b) => a.mastery - b.mastery);
+  const untouched = rows.filter(r => r.st === "none");
+  const traps = trapList();
+  const nextItems = [];
+  if (traps[0]) nextItems.push(el("li", {}, "Review the trap you hit most: ", el("b", {}, traps[0][0]), " (" + traps[0][1].length + "×). ", el("button", { class: "linkbtn", onclick: () => { goFilter({}); openQ(traps[0][1][0].id); } }, "Open " + traps[0][1][0].id)));
+  weak.slice(0, 2).forEach(r => { const ex = Q.find(q => q.topic === r.id && !scored(S.attempts[q.id])); nextItems.push(el("li", {}, el("b", {}, r.name), " is at " + pct(r.mastery) + ". ", ex ? el("button", { class: "linkbtn", onclick: () => { goFilter({ topic: r.id }); openQ(ex.id); } }, "Do " + ex.id + " next") : "Retry the misses in this topic.")); });
+  if (untouched.length) nextItems.push(el("li", {}, "Not started: " + untouched.map(r => r.name).join(", ") + "."));
+  $("#d-next").replaceChildren(el("h3", {}, "Do next"), nextItems.length ? el("ol", {}, ...nextItems) : el("p", { class: "muted", style: "margin:0" }, "Start with the first predicted-exam question and work through in order."));
+  $("#d-traps").replaceChildren(el("h3", {}, "Traps that caught you"), el("p", { class: "muted", style: "margin:0;font-size:13.5px" }, "Each wrong first pick is labeled with the mistake that leads to it. The same trap twice is a pattern, not a slip."),
+    traps.length ? el("div", { style: "display:grid;gap:10px" }, ...traps.map(([lab, qs]) => el("div", { class: "trap-row" }, el("span", { class: "count" }, qs.length), el("div", {}, el("b", {}, lab), el("div", { class: "tsub" }, ...qs.flatMap((q, i) => [i ? ", " : "", el("button", { class: "linkbtn", onclick: () => { goFilter({}); openQ(q.id); } }, q.id)]), " · " + TNAME[qs[0].topic]))))) : el("p", { class: "muted", style: "margin:0" }, "No traps yet."));
+  $("#d-topics").replaceChildren(el("h3", {}, "Topic by topic"), el("ul", {}, ...rows.map(r => el("li", {}, el("b", {}, r.name + ": "), r.st === "none" ? "not started" : ST_LABEL[r.st] + ", " + r.got + " of " + r.max + " pts on first try" + (r.done < r.total ? " (" + (r.total - r.done) + " left)" : "")))));
+  const lost = Q.filter(q => qtype(q) !== "mc" && scored(S.attempts[q.id]) && S.attempts[q.id].firstPts < qpts(q));
+  const missLines = q => { const a = S.attempts[q.id], h = a.hits || {}; if (qtype(q) === "short") return q.rubric.filter((r, i) => !h[i]).map(r => r.text); return q.parts.flatMap(p => (p.rubric || []).filter((r, i) => !(h[p.label] || [])[i]).map(r => "(" + p.label + ") " + r.text)); };
+  $("#d-rubric").replaceChildren(el("h3", {}, "Points you lost on written answers"), el("p", { class: "muted", style: "margin:0;font-size:13.5px" }, "Each line is a rubric point your answer didn't earn. On the exam, these are the sentences or setups to add."),
+    lost.length ? el("ul", {}, ...lost.map(q => el("li", {}, el("button", { class: "linkbtn", onclick: () => { goFilter({}); openQ(q.id); } }, q.id), " · " + S.attempts[q.id].firstPts + "/" + qpts(q) + " first try", el("ul", { style: "margin-top:4px" }, ...missLines(q).map(s => el("li", { class: "tsub" }, s)))))) : el("p", { class: "muted", style: "margin:0" }, "No written-answer points lost yet."));
+  $("#diag-doc").textContent = S.diag || "Not written yet.";
+  $("#diag-doc").hidden = false;
+  $("#d-claude").hidden = !sample && !S.diag;
+  $("#diag-build").hidden = !sample;
+  $("#diag-build").disabled = !done.length;
+}
+let diagCtl = null;
+async function buildDiagnostic() {
+  const done = Q.filter(q => scored(S.attempts[q.id]));
+  if (!done.length || !sample) return;
+  const lines = done.map(q => { const a = S.attempts[q.id]; const cf = a.firstConf ? " | confidence " + a.firstConf : ""; if (qtype(q) === "mc") return `${q.id} MC [${TNAME[q.topic]}] ${trunc(q.stem, 160)} | first pick ${a.firstChoice}${a.first === "correct" ? " (right)" : " (wrong: " + ((q.trap && q.trap[a.firstChoice]) || "") + ")"} | latest ${a.r}${cf}`; const h = a.hits || {}; const miss = qtype(q) === "short" ? q.rubric.filter((r, i) => !h[i]).map(r => r.text) : q.parts.flatMap(p => (p.rubric || []).filter((r, i) => !(h[p.label] || [])[i]).map(r => p.label + ": " + r.text)); return `${q.id} ${qtype(q) === "short" ? "SHORT ANSWER" : "QUANT"} [${TNAME[q.topic]}] ${trunc(q.stem || q.title || "", 120)} | first try ${a.firstPts}/${qpts(q)} | missed rubric: ${miss.join("; ") || "none"}${cf}`; }).join("\n");
+  const topicLines = TOPICS.map(t => { const s = topicStats(t.id); return `${t.name}: ${s.done}/${s.total} answered, ${s.mastery == null ? "not started" : s.got + "/" + s.max + " points first try"}`; }).join("\n");
+  const prompt = `Write a short exam diagnostic for a student preparing for ${CFG.examLabel}. Use her confidence ratings where given: a miss marked "sure" is a misconception to fix, a right answer marked "guess" is not yet solid.
+Format rules: bullet notes only, no paragraphs, no tables. Use these headings exactly, each on its own line starting with "### ": What you have, What keeps catching you, Review tonight (in order). Under "What keeps catching you", name each repeated trap or missing rubric point and tie it to question ids. Under "Review tonight", give at most 4 concrete items, most points first, each with the one rule to remember. Plain words, short sentences, no em dashes. Under 260 words.
+
+Topic results:
+${topicLines}
+
+Answers:
+${lines}`;
+  const btn = $("#diag-build"), stopBtn = $("#diag-stop"), status = $("#diag-status");
+  btn.disabled = true; stopBtn.hidden = false; status.textContent = "Writing…"; diagCtl = new AbortController();
+  try {
+    const { text, truncated } = await sample(prompt, { signal: diagCtl.signal, modelTier: "default", cache: false, onText: ({ text }) => { $("#diag-doc").textContent = text; } });
+    if (truncated) status.textContent = "It was cut short, so it wasn't saved. Try again.";
+    else { S.diag = text.trim(); S.diagT = Date.now(); persist(); if (store) store.saveDiag(); status.textContent = "Saved."; }
+  } catch (e) { status.textContent = e?.code === "cancelled" ? "Stopped. Nothing saved." : e?.code === "not_granted" ? "Claude isn't allowed for this page." : "That didn't work. Try again."; }
+  finally { btn.disabled = false; stopBtn.hidden = true; renderDiagnostic(); }
+}
+
+
+// ---------- Learn: matching + draw-it-out ----------
+function seeded(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+function rowOptions(set, ri, ci) { const k = set.kinds[ci], r = set.rows[ri]; const u = [...new Set([...set.kinds.map((kk, cj) => kk === k ? r[1][cj] : null).filter(x => x != null), ...((r[2] || {})[k] || [])])]; const rnd = seeded(set.id + ri + "-" + ci); for (let i = u.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } return u; }
+function colOptions(set, ci) { const u = [...new Set([...set.rows.map(r => r[1][ci]), ...(((set.extra || {})[ci]) || [])])]; const rnd = seeded(set.id + ci); for (let i = u.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } return u; }
+function lstate(id) { S.learn = S.learn || {}; return S.learn[id] || (S.learn[id] = { a: {}, checked: false, step: 0, t: 0 }); }
+function lscore(set) { const st = lstate(set.id); if (set.type === "treewrite") { let right = 0, total = 0; (set.problems || []).forEach((pr, pi) => { const ps = (st.tw || {})[pi]; total += 11; if (ps && ps.checked) right += Object.values(twGrade(pr, ps.v).r).filter(Boolean).length; }); return { right, total }; } let right = 0, total = 0; set.rows.forEach((r, ri) => r[1].forEach((ans, ci) => { total++; if (st.a[ri + "-" + ci] === ans) right++; })); return { right, total }; }
+function lsave() { lstate(curSet).t = Date.now(); persist(); }
+
+function twNum(v) { if (v == null) return NaN; let t = String(v).trim().replace(/\s/g, ""); if (!t) return NaN; let pct = t.endsWith("%"); if (pct) t = t.slice(0, -1); let x; if (t.includes("/")) { const [a, b] = t.split("/"); x = parseFloat(a) / parseFloat(b); } else x = parseFloat(t); if (pct || x > 1) x = x / 100; return x; }
+function twClose(v, target, tol) { const x = twNum(v); return !isNaN(x) && Math.abs(x - target) <= (tol || Math.max(0.006, Math.abs(target) * 0.03)); }
+function twIsEv(pr, t) { t = (t || "").toLowerCase(); return pr.ev.kw.some(k => t.includes(k)) && !/\bnot\b|n't|\bno\b|\bnegative\b|\bun/.test(t); }
+function twState(pr, t) {
+  t = (t || "").toLowerCase().trim(); if (!t) return null;
+  const toks = t.split(/[^a-z0-9+]+/).filter(Boolean);
+  for (let i = 0; i < pr.states.length; i++) { const st = pr.states[i];
+    const hit = st.exact ? st.kw.some(k => toks.includes(k)) : st.kw.some(k => t.includes(k));
+    const bad = (st.not || []).some(n => t.includes(n));
+    if (hit && !bad) return i; }
+  return null;
+}
+function twGrade(pr, v) {
+  const r = {}, fix = {}; const S2 = pr.states;
+  let i1 = twState(pr, v.s1), i3 = twState(pr, v.s3);
+  if (i1 != null && i3 === i1) i3 = null;
+  const e1 = i1 ?? (i3 != null ? 1 - i3 : pr.asked), e3 = i3 ?? (1 - e1);
+  r.s1 = i1 != null; if (!r.s1) fix.s1 = twIsEv(pr, v.s1) ? "That's the evidence: it goes on the second branches. First branch: " + S2[e1].name : S2[e1].name;
+  r.s3 = i3 != null; if (!r.s3) fix.s3 = twIsEv(pr, v.s3) ? "That's the evidence: it goes on the second branches. First branch: " + S2[e3].name : S2[e3].name;
+  r.p1 = twClose(v.p1, S2[e1].p); if (!r.p1) fix.p1 = String(S2[e1].p);
+  r.p3 = twClose(v.p3, S2[e3].p); if (!r.p3) fix.p3 = String(S2[e3].p);
+  r.e1 = twIsEv(pr, v.e1) && twState(pr, v.e1) == null || twIsEv(pr, v.e1); if (!r.e1) fix.e1 = pr.ev.name;
+  r.e3 = twIsEv(pr, v.e3); if (!r.e3) fix.e3 = pr.ev.name;
+  r.l1 = twClose(v.l1, S2[e1].lik); if (!r.l1) fix.l1 = String(S2[e1].lik);
+  r.l3 = twClose(v.l3, S2[e3].lik); if (!r.l3) fix.l3 = String(S2[e3].lik);
+  const j1 = +(S2[e1].p * S2[e1].lik).toFixed(4), j3 = +(S2[e3].p * S2[e3].lik).toFixed(4);
+  r.j1 = twClose(v.j1, j1, Math.max(0.0015, j1 * 0.03)); if (!r.j1) fix.j1 = String(j1);
+  r.j3 = twClose(v.j3, j3, Math.max(0.0015, j3 * 0.03)); if (!r.j3) fix.j3 = String(j3);
+  r.ans = twClose(v.ans, pr.ans, 0.012); if (!r.ans) fix.ans = String(+pr.ans.toFixed(3));
+  return { r, fix };
+}
+function renderTreeWrite(set, st) {
+  st.tw = st.tw || {};
+  const wrap = el("div", { class: "parts" });
+  set.problems.forEach((pr, pi) => {
+    const ps = st.tw[pi] || (st.tw[pi] = { v: {}, checked: false });
+    const g = ps.checked ? twGrade(pr, ps.v) : null;
+    const inp = (slot, cls, ph) => {
+      const i = el("input", { class: cls + (g ? (g.r[slot] ? " ok" : " no") : ""), placeholder: ph, "aria-label": ph, value: ps.v[slot] || "", autocomplete: "off", inputmode: cls === "num" ? "decimal" : "text" });
+      i.addEventListener("input", () => { ps.v[slot] = i.value; lsave(); });
+      return i;
+    };
+    const fx = slot => g && !g.r[slot] ? el("div", { class: "fixt" }, "→ " + g.fix[slot]) : null;
+    const node = (...kids) => el("div", { class: "twn" }, ...kids);
+    const tree = el("div", { class: "twtree" },
+      el("div", { class: "twroot" }, "● start"),
+      el("div", { class: "twb" },
+        el("div", {}, node(el("span", { class: "slot" }, "①"), inp("s1", "lab", "state"), el("span", { class: "slot" }, "②"), inp("p1", "num", "P"), fx("s1"), fx("p1")),
+          el("div", { class: "twb" }, node(el("span", { class: "slot" }, "⑤"), inp("e1", "lab", "what you observe"), el("span", { class: "slot" }, "⑥"), inp("l1", "num", "P"), fx("e1"), fx("l1")),
+            node(el("span", { class: "slot" }, "path ② × ⑥"), inp("j1", "num", "="), fx("j1")),
+            el("div", { class: "twnote" }, "(other branch: didn't observe it)"))),
+        el("div", {}, node(el("span", { class: "slot" }, "③"), inp("s3", "lab", "state"), el("span", { class: "slot" }, "④"), inp("p3", "num", "P"), fx("s3"), fx("p3")),
+          el("div", { class: "twb" }, node(el("span", { class: "slot" }, "⑤"), inp("e3", "lab", "what you observe"), el("span", { class: "slot" }, "⑦"), inp("l3", "num", "P"), fx("e3"), fx("l3")),
+            node(el("span", { class: "slot" }, "path ④ × ⑦"), inp("j3", "num", "="), fx("j3")),
+            el("div", { class: "twnote" }, "(other branch: didn't observe it)")))),
+      node(el("span", { class: "slot" }, "⑧ answer = path you want ÷ (both paths)"), inp("ans", "num", "="), fx("ans")));
+    const right = g ? Object.values(g.r).filter(Boolean).length : 0, total = 11;
+    const acts = el("div", { class: "actions" },
+      el("button", { class: "btn primary", onclick: () => { ps.checked = true; lsave(); renderLearn(); } }, ps.checked ? "Check again" : "Check this tree"),
+      el("button", { class: "btn ghost", onclick: () => { ps.v = {}; ps.checked = false; lsave(); renderLearn(); } }, "Clear"),
+      g ? el("span", { class: "hint" }, right + " of " + total + " slots right" + (right === total ? ". Nailed it." : ". Red slots show the right entry.")) : null);
+    wrap.append(el("div", { class: "tw" }, el("div", { class: "qtext" }, "Problem " + (pi + 1) + ". " + pr.q), tree, acts));
+  });
+  return wrap;
+}
+function renderLearn() {
+  renderMisses();
+  if (!LEARN.length) { $("#lnav").replaceChildren(); $("#lsheet").replaceChildren(el("div", { class: "empty" }, "No concept sets yet.")); return; }
+  $("#lnav").replaceChildren(...LEARN.map(set => { const st = lstate(set.id), sc = lscore(set); const cls = st.checked ? (sc.right === sc.total ? " done" : " part") : ""; return el("button", { class: "chip lchip" + cls + (set.id === curSet ? " current" : ""), onclick: () => { curSet = set.id; renderLearn(); } }, set.title + (st.checked ? " · " + sc.right + "/" + sc.total : "")); }));
+  const set = LEARN.find(x => x.id === curSet) || LEARN[0], st = lstate(set.id);
+  const head = el("div", { class: "sheet-head" }, el("div", { class: "qno" }, set.title), el("div", { class: "stem", style: "font-weight:400" }, set.intro));
+  if (set.top) { const h = el("div", { class: "draw", style: "border-top:0" }); h.innerHTML = set.top; head.append(h); }
+  if (set.type === "treewrite") { const tw = renderTreeWrite(set, st); const parts2 = [head, tw]; const n = set.steps.length; parts2.push(el("div", { class: "draw" }, el("h3", {}, "The rule"), el("ol", {}, ...set.steps.map(t => el("li", {}, t))))); $("#lsheet").replaceChildren(...parts2, commentBox("learn:" + set.id)); return; }
+  const rows = el("div", { class: "parts" });
+  set.rows.forEach((r, ri) => {
+    const grid = el("div", { class: "mgrid" });
+    set.cols.forEach((c, ci) => {
+      const key = ri + "-" + ci, val = st.a[key] || "";
+      const sel = el("select", { "aria-label": r[0] + ": " + c }, el("option", { value: "", text: "Choose…" }), ...(set.perRow ? rowOptions(set, ri, ci) : colOptions(set, ci)).map(o => el("option", { value: o, text: o })));
+      sel.value = val;
+      sel.addEventListener("change", () => { st.a[key] = sel.value; lsave(); if (st.checked) renderLearn(); });
+      const ok = st.checked && val === r[1][ci];
+      const cell = el("label", { class: "mcell" + (st.checked ? (ok ? " ok" : " no") : "") }, el("span", {}, c), sel);
+      if (st.checked && !ok) cell.append(el("div", { class: "fix" }, "→ " + r[1][ci]));
+      grid.append(cell);
+    });
+    rows.append(el("div", { class: "mrow" }, el("div", { class: "mlabel" }, (set.perRow ? "Problem " + (ri + 1) + ". " : "") + r[0]), grid));
+  });
+  const sc = lscore(set);
+  const actions = el("div", { class: "body" }, el("div", { class: "actions" },
+    el("button", { class: "btn primary", onclick: () => { st.checked = true; lsave(); renderLearn(); } }, st.checked ? "Check again" : "Check my matches"),
+    el("button", { class: "btn ghost", onclick: () => { st.a = {}; st.checked = false; st.step = 0; lsave(); renderLearn(); } }, "Reset"),
+    st.checked ? el("span", { class: "hint" }, sc.right + " of " + sc.total + " right" + (sc.right === sc.total ? ". Now draw it out below." : ". Fix the red ones, then draw it out below.")) : el("span", { class: "hint" }, "Fill every box, then check."),
+    !st.checked ? el("button", { class: "btn ghost", onclick: () => { st.checked = true; lsave(); renderLearn(); } }, "Skip to the walkthrough") : null));
+  const parts = [head, rows, actions];
+  if (st.checked) {
+    const n = set.steps.length, k = Math.min(st.step || 0, n - 1);
+    const draw = el("div", { class: "draw" }, el("h3", {}, set.svg ? "Draw it out" : "Work it out on paper"), el("div", { class: "hint" }, "Step " + (k + 1) + " of " + n + ". Do this step on paper first, then compare."));
+    if (set.svg) { const holder = el("div"); holder.innerHTML = set.svg; holder.querySelectorAll("[data-s]").forEach(g => { g.style.display = (+g.dataset.s <= k + 1) ? "" : "none"; }); draw.append(holder); }
+    draw.append(el("ol", {}, ...set.steps.slice(0, k + 1).map((t, i) => el("li", { class: i === k ? "now" : "" }, t))));
+    draw.append(el("div", { class: "actions" },
+      el("button", { class: "btn", disabled: k <= 0, onclick: () => { st.step = k - 1; lsave(); renderLearn(); } }, "← Back"),
+      k < n - 1 ? el("button", { class: "btn primary", onclick: () => { st.step = k + 1; lsave(); renderLearn(); } }, "Next step →")
+        : el("button", { class: "btn primary", onclick: () => { const i = LEARN.findIndex(x => x.id === set.id); curSet = LEARN[(i + 1) % LEARN.length].id; renderLearn(); window.scrollTo({ top: 0 }); } }, "Next set →")));
+    parts.push(draw);
+  }
+  $("#lsheet").replaceChildren(...parts, commentBox("learn:" + set.id));
+}
+
+// ---------- Comments to Claude ----------
+const CKIND = { wrong: "Something's wrong with this question", explain: "Explain the concepts behind this", other: "Other" };
+const openForm = {};
+function ansSummary(id) {
+  const q = Q[IDX[id]], a = S.attempts[id]; if (!q || !a) return "not answered";
+  const ty = qtype(q);
+  if (ty === "mc") return "picked " + a.choice + " (" + a.r + ")";
+  if (ty === "short") return "wrote: " + (a.text || "") + (scored(a) ? " (" + a.pts + "/" + qpts(q) + ")" : "");
+  return q.parts.map(p => p.label + ") " + ((a.vals || {})[p.label] || "blank")).join("; ") + (scored(a) ? " (" + a.pts + "/" + qpts(q) + ")" : "");
+}
+function commentBox(item) {
+  const box = el("div", { class: "cmts" });
+  const mine = Object.entries(C).filter(([, c]) => c.item === item).sort((a, b) => a[1].t - b[1].t);
+  mine.forEach(([, c]) => box.append(el("div", { class: "cmt" },
+    el("div", { class: "who" }, el("b", {}, CKIND[c.kind] || "Comment"), el("span", { class: "cst " + (c.status || "sent") }, c.status === "fixed" ? "Fixed" : c.status === "answered" ? "Answered" : "Sent to Claude")),
+    c.text ? el("div", {}, c.text) : null,
+    c.reply ? el("div", { class: "reply" }, c.reply) : null)));
+  if (!openForm[item]) { box.append(el("div", { class: "actions" }, el("button", { class: "btn ghost", onclick: () => { openForm[item] = { kind: "explain" }; rerender(); } }, mine.length ? "Add a comment" : "Comment"), el("span", { class: "hint" }, "Flag a problem or ask Claude to explain. The reply shows up here."))); return box; }
+  const f = openForm[item];
+  const kinds = el("div", { class: "kinds conf" }, ...Object.entries(CKIND).map(([k, lab]) => el("button", { type: "button", "aria-pressed": f.kind === k ? "true" : "false", onclick: () => { f.kind = k; rerender(); } }, lab)));
+  const ta = el("textarea", { class: "ans sm", placeholder: f.kind === "wrong" ? "What looks wrong?" : f.kind === "explain" ? "What's confusing? (optional)" : "Your comment", "aria-label": "Comment" });
+  ta.value = f.text || ""; ta.addEventListener("input", () => { f.text = ta.value; });
+  const hint = el("span", { class: "hint" });
+  box.append(el("div", { class: "cform" }, kinds, ta, el("div", { class: "actions" },
+    el("button", { class: "btn primary", onclick: () => {
+      if (f.kind !== "explain" && !ta.value.trim()) { hint.textContent = "Add a few words first."; return; }
+      const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      C[id] = { item, kind: f.kind, text: ta.value.trim(), ans: Q[IDX[item]] ? ansSummary(item) : "", t: Date.now(), status: "sent", reply: null };
+      delete openForm[item]; saveComments(); rerender();
+    } }, "Send"),
+    el("button", { class: "btn ghost", onclick: () => { delete openForm[item]; rerender(); } }, "Cancel"), hint)));
+  return box;
+}
+function saveComments() { try { localStorage.setItem(LS + "-comments", JSON.stringify(C)); } catch (e) {} if (store) store.saveComments(); }
+function rerender() { const v = currentView(); if (v === "practice") renderPractice(); else if (v === "learn") renderLearn(); else if (v === "progress") renderProgress(); else renderDiagnostic(); }
+
+// ---------- From your misses ----------
+function missEntries() {
+  const out = [];
+  for (const q of Q) {
+    const a = S.attempts[q.id];
+    if (!scored(a) || a.first === "correct" || q.set === "retest" && q.of) continue;
+    const grp = q.iso ? Q.filter(x => x.iso === q.iso && x.id !== q.id) : Q.filter(x => x.set === "retest" && x.of === q.id);
+    const missT = a.t0 || a.t;
+    const later = grp.filter(x => scored(S.attempts[x.id]) && (S.attempts[x.id].t0 || S.attempts[x.id].t) > missT).sort((x, y) => (S.attempts[x.id].t0 || S.attempts[x.id].t) - (S.attempts[y.id].t0 || S.attempts[y.id].t));
+    let streak = 0, delayed = false;
+    for (const x of later) { const b = S.attempts[x.id]; const ok = b.first === "correct" && (!confOn() || !b.firstConf || b.firstConf === "sure"); if (ok) { streak++; if ((b.t0 || b.t) - missT >= DAY) delayed = true; } else { streak = 0; delayed = false; } }
+    const mastered = streak >= 3 && delayed;
+    const unseen = grp.filter(x => !S.attempts[x.id]);
+    const due = missT + [0, 1, 3][Math.min(streak, 2)] * DAY;
+    out.push({ q, a, lost: qpts(q) - a.firstPts, streak, mastered, unseen, due });
+  }
+  const trapCount = {}; out.forEach(e => { const k = trapKey(e); trapCount[k] = (trapCount[k] || 0) + 1; });
+  return out.filter(e => !e.mastered).sort((x, y) => y.lost - x.lost || trapCount[trapKey(y)] - trapCount[trapKey(x)] || x.due - y.due);
+}
+function trapKey(e) { return qtype(e.q) === "mc" ? ((e.q.trap || {})[e.a.firstChoice] || "slip") : "rubric"; }
+function dueLabel(d) { const now = Date.now(); if (d <= now) return "Retest due now"; const days = Math.ceil((d - now) / DAY); return days <= 1 ? "Next retest tomorrow" : "Next retest in " + days + " days"; }
+function lessonFor(e) {
+  const q = e.q, a = e.a, L = q.lesson || {}, ty = qtype(q);
+  const box = el("div", { class: "lesson" });
+  if (L.frame) box.append(el("div", {}, el("b", {}, "Big idea: "), L.frame));
+  let mine = "";
+  if (ty === "mc") mine = "You picked " + a.firstChoice + ": " + q.options[a.firstChoice];
+  else if (ty === "short") mine = "You wrote: " + (a.text || "");
+  else mine = "Your answers: " + q.parts.map(p => p.label + ") " + ((a.vals || {})[p.label] || "blank")).join("; ");
+  box.append(el("div", { class: "wrongbox" }, mine + "\n" + (L.why_tempting || (ty === "mc" ? (q.why || {})[a.firstChoice] || "" : "Rubric points missed: " + missedLines(q, a).join("; ")))));
+  box.append(el("div", { class: "rightbox" }, L.right || (ty === "mc" ? "Answer " + q.answer + ": " + q.explanation : ty === "short" ? q.model : q.parts.map(p => p.label + ") " + p.solution).join("\n"))));
+  if (L.faded && L.faded.length) box.append(el("div", {}, el("b", {}, "Try it with steps removed:"), el("ol", { style: "margin:4px 0 0;padding-left:20px" }, ...L.faded.map(s => el("li", {}, s)))));
+  return box;
+}
+function missedLines(q, a) { const h = a.hits || {}; if (qtype(q) === "short") return (q.rubric || []).filter((r, i) => !h[i]).map(r => r.text); if (qtype(q) === "quant") return q.parts.flatMap(p => (p.rubric || []).filter((r, i) => !(h[p.label] || [])[i]).map(r => "(" + p.label + ") " + r.text)); return []; }
+function renderMisses() {
+  const list = missEntries(), box = $("#misses");
+  if (!list.length) { box.replaceChildren(el("div", { class: "empty" }, Object.keys(S.attempts).length ? "Nothing to relearn right now. Misses show up here as soon as they happen." : "Answer some questions in Practice. Anything you miss shows up here.")); return; }
+  box.replaceChildren(...list.map(e => {
+    const q = e.q, next = e.unseen[0];
+    return el("div", { class: "mrow2" },
+      el("div", { class: "meta" }, el("span", { class: "mlabel" }, q.id), el("span", { class: "pill" }, TNAME[q.topic] || q.topic), el("span", { class: "pill pts" }, "lost " + e.lost + (e.lost === 1 ? " pt" : " pts")), el("span", { class: "due" }, dueLabel(e.due)), el("span", { class: "hint" }, e.streak + " of 3 retests right")),
+      el("div", { class: "stem" }, trunc(q.stem || q.title || "", 200)),
+      lessonFor(e),
+      el("div", { class: "actions" },
+        next ? el("button", { class: "btn primary", onclick: () => { goFilter({}); openQ(next.id); window.scrollTo({ top: 0 }); } }, "Retest: " + next.id) : el("span", { class: "hint" }, "No unseen retests left. Use Comment to ask Claude for more."),
+        el("button", { class: "btn ghost", onclick: () => { goFilter({}); openQ(q.id); } }, "Open the original")),
+      commentBox(q.id));
+  }));
+}
+
+const VIEWS = ["practice", "learn", "progress", "diagnostic"];
+function go(v) { if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) {} } show(v); }
+function show(v) {
+  if (!VIEWS.includes(v)) v = "practice";
+  VIEWS.forEach(n => { $("#view-" + n).hidden = n !== v; $("#tab-" + n).setAttribute("aria-selected", n === v ? "true" : "false"); });
+  if (v === "practice") renderPractice(); if (v === "learn") renderLearn(); if (v === "progress") renderProgress(); if (v === "diagnostic") renderDiagnostic();
+}
+function currentView() { return VIEWS.find(n => !$("#view-" + n).hidden) || "practice"; }
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { go(b.dataset.view); window.scrollTo({ top: 0 }); }));
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+$("#f-set").addEventListener("change", e => { filter.set = e.target.value; renderPractice(); });
+$("#f-topic").addEventListener("change", e => { filter.topic = e.target.value; renderPractice(); });
+$("#f-show").addEventListener("change", e => { filter.show = e.target.value; renderPractice(); });
+$("#f-type").addEventListener("change", e => { filter.type = e.target.value; renderPractice(); });
+$("#f-conf").addEventListener("change", e => { S.settings = { conf: e.target.checked, t: Date.now() }; persist(); renderPractice(); });
+$("#diag-build").addEventListener("click", buildDiagnostic);
+$("#diag-stop").addEventListener("click", () => diagCtl?.abort());
+$("#diag-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(S.diag || $("#diag-doc").textContent); $("#diag-status").textContent = "Copied."; } catch (e) { $("#diag-status").textContent = "Copy didn't work here. Select the text instead."; } });
+document.addEventListener("keydown", e => {
+  if (currentView() !== "practice" || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const vis = visibleQs(), i = vis.findIndex(q => q.id === S.cur);
+  if (e.key === "ArrowRight" && i < vis.length - 1) openQ(vis[i + 1].id);
+  if (e.key === "ArrowLeft" && i > 0) openQ(vis[i - 1].id);
+});
+
+// Boot: local copy first, then the account copy, then live sync.
+const local = lsGet();
+if (local && local.attempts) S = { ...S, ...local, settings: local.settings || S.settings, x: local.x || {} };
+if (!IDX.hasOwnProperty(S.cur)) S.cur = Q[0].id;
+$("#cfg-eyebrow").textContent = CFG.eyebrow || ""; $("#cfg-title").textContent = CFG.title || "Exam Practice"; $("#cfg-when").textContent = CFG.when || ""; $("#cfg-scope").textContent = CFG.scope || "";
+document.title = (CFG.title || "Exam Practice") + (CFG.course ? " · " + CFG.course : "");
+$("#f-set").replaceChildren(el("option", { value: "all", text: "Everything" }), ...CFG.sets.filter(([k]) => Q.some(q => q.set === k)).map(([k, lab]) => el("option", { value: k, text: lab })));
+$("#foot").textContent = "Version " + (CFG.version || "1") + (CFG.updated ? " · updated " + CFG.updated : "") + " · progress saves automatically";
+try { C = JSON.parse(localStorage.getItem(LS + "-comments") || "{}") || {}; } catch (e) { C = {}; }
+renderFilters(); renderCover(); show(location.hash.slice(1) || "practice");
+setSaveState(local ? "Saved in this browser" : "Not saved yet");
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { lsSet(); if (store) store.flush(); } });
+
+(async () => {
+  const c = window.claude;
+  if (!c || !c.use) { setSaveState("Saved in this browser only"); return; }
+  const [db, user, smp] = await Promise.all([c.use("db").catch(() => null), c.use("user").catch(() => null), c.use("sample").catch(() => null)]);
+  if (smp) { sample = smp; show(currentView()); }
+  let uid = null; try { uid = user ? await user.id() : null; } catch (e) {}
+  if (!db || !uid) { setSaveState("Saved in this browser only"); return; }
+  const progRef = db.doc("data/users/" + uid + "/" + CFG.dbKey);
+  const diagRef = db.doc("data/users/" + uid + "/" + CFG.dbKey + "_diag");
+  const cmtRef = db.doc("data/users/" + uid + "/" + CFG.dbKey + "_comments");
+  let pushLocal = false;
+  const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 10000));
+  try {
+    const [ps, ds, cs] = await Promise.race([Promise.all([progRef.get(), diagRef.get(), cmtRef.get()]), timeout]);
+    if (ps.exists) {
+      const r = ps.data(); const ra = r.attempts || {};
+      for (const [k, v] of Object.entries(S.attempts)) if (!ra[k] || (v.t || 0) > (ra[k].t || 0)) pushLocal = true;
+      for (const [k, v] of Object.entries(ra)) if (!S.attempts[k] || (v.t || 0) > (S.attempts[k].t || 0)) S.attempts[k] = v;
+      if ((r.t || 0) > (local?.t || 0) && r.cur && IDX.hasOwnProperty(r.cur)) S.cur = r.cur;
+      S.learn = S.learn || {}; for (const [k, v] of Object.entries(r.learn || {})) { if (!S.learn[k] || (v.t || 0) > (S.learn[k].t || 0)) S.learn[k] = v; else if ((S.learn[k].t || 0) > (v.t || 0)) pushLocal = true; }
+      if (r.settings && (r.settings.t || 0) > ((S.settings || {}).t || 0)) S.settings = r.settings; else if ((S.settings || {}).t > ((r.settings || {}).t || 0)) pushLocal = true;
+      S.x = S.x || {}; for (const [k, v] of Object.entries(r.x || {})) { if (!S.x[k] || (v.t || 0) > (S.x[k].t || 0)) S.x[k] = v; else if ((S.x[k].t || 0) > (v.t || 0)) pushLocal = true; }
+    } else if (Object.keys(S.attempts).length) pushLocal = true;
+    if (ds.exists) { const d = ds.data(); if ((d.t || 0) > (S.diagT || 0)) { S.diag = d.text || null; S.diagT = d.t || null; } }
+    var pushC = false;
+    if (cs.exists) { const rc = cs.data().c || {}; for (const [k, v] of Object.entries(rc)) { if (!C[k] || (v.t || 0) >= (C[k].t || 0)) C[k] = v; } for (const [k, v] of Object.entries(C)) if (!rc[k] || (v.t || 0) > (rc[k].t || 0)) pushC = true; } else if (Object.keys(C).length) pushC = true;
+    try { localStorage.setItem(LS + "-comments", JSON.stringify(C)); } catch (e) {}
+    lsSet();
+  } catch (e) { setSaveState("Saved in this browser only"); return; }
+  let chain = Promise.resolve(), timer = null, failed = false;
+  const body = () => ({ attempts: S.attempts, cur: S.cur, learn: S.learn || {}, settings: S.settings || { conf: true, t: 0 }, x: S.x || {}, t: S.t || Date.now() });
+  const write = (ref, b) => { chain = chain.then(() => ref.set(b)).then(() => { failed = false; setSaveState("Saved to your account"); }).catch(() => { failed = true; setSaveState("Saved in this browser only"); }); };
+  store = {
+    save(quiet) { if (!quiet) setSaveState("Saving…"); clearTimeout(timer); timer = setTimeout(() => { timer = null; write(progRef, body()); }, quiet ? 1200 : 400); },
+    flush() { if (timer) { clearTimeout(timer); timer = null; write(progRef, body()); } },
+    saveDiag() { if (S.diag) write(diagRef, { text: S.diag, t: S.diagT }); },
+    saveComments() { write(cmtRef, { c: C, t: Date.now() }); }
+  };
+  setSaveState("Synced to your account");
+  if (pushLocal) store.save();
+  if (pushC) store.saveComments();
+  renderCover(); show(currentView());
+  progRef.onSnapshot(snap => {
+    if (!snap.exists || snap.metadata.hasPendingWrites) return;
+    const ra = snap.data().attempts || {}; let changed = false;
+    S.learn = S.learn || {}; for (const [k, v] of Object.entries(snap.data().learn || {})) { if (!S.learn[k] || (v.t || 0) > (S.learn[k].t || 0)) { S.learn[k] = v; changed = true; } }
+    const rs = snap.data().settings; if (rs && (rs.t || 0) > ((S.settings || {}).t || 0)) { S.settings = rs; changed = true; renderFilters(); }
+    S.x = S.x || {}; for (const [k, v] of Object.entries(snap.data().x || {})) { if (!S.x[k] || (v.t || 0) > (S.x[k].t || 0)) { S.x[k] = v; changed = true; } }
+    for (const [k, r] of Object.entries(ra)) { const l = S.attempts[k]; if (!l || (r.t || 0) > (l.t || 0)) { S.attempts[k] = r; changed = true; } }
+    if (changed) { lsSet(); setSaveState("Synced from another device"); renderCover(); const v = currentView(); if (v === "practice") renderPractice(); else if (v === "learn") renderLearn(); else if (v === "progress") renderProgress(); else renderDiagnostic(); }
+  }, () => setSaveState("Saved to your account (live sync paused)"));
+  cmtRef.onSnapshot(snap => {
+    if (!snap.exists || snap.metadata.hasPendingWrites) return;
+    const rc = snap.data().c || {}; let changed = false;
+    for (const [k, v] of Object.entries(rc)) { if (!C[k] || (v.t || 0) > (C[k].t || 0)) { C[k] = v; changed = true; } }
+    if (changed) { try { localStorage.setItem(LS + "-comments", JSON.stringify(C)); } catch (e) {} setSaveState("Claude replied"); rerender(); }
+  }, () => {});
+  diagRef.onSnapshot(snap => {
+    if (!snap.exists || snap.metadata.hasPendingWrites) return;
+    const d = snap.data(); if ((d.t || 0) > (S.diagT || 0)) { S.diag = d.text || null; S.diagT = d.t || null; lsSet(); if (currentView() === "diagnostic") renderDiagnostic(); }
+  }, () => {});
+})();
+}
+</script>
+</body></html>

@@ -1,0 +1,100 @@
+[
+ {
+  "id": "elasticity",
+  "title": "Elasticity types",
+  "intro": "Match each case to its elasticity and the reason it has that elasticity.",
+  "cols": [
+   "Elasticity",
+   "Main reason"
+  ],
+  "rows": [
+   [
+    "Gasoline next week",
+    [
+     "Inelastic",
+     "Few short-run substitutes"
+    ]
+   ],
+   [
+    "One brand of bottled water",
+    [
+     "Elastic",
+     "Many close substitutes"
+    ]
+   ],
+   [
+    "Salt",
+    [
+     "Inelastic",
+     "Tiny share of the budget"
+    ]
+   ]
+  ],
+  "extra": {
+   "0": [
+    "Unit elastic"
+   ],
+   "1": [
+    "It is a luxury"
+   ]
+  },
+  "steps": [
+   "Ask: are there close substitutes?",
+   "Ask: how big a share of the budget is it?",
+   "Ask: what is the time horizon?"
+  ]
+ },
+ {
+  "id": "tree",
+  "type": "treewrite",
+  "title": "Set up the tree",
+  "intro": "Write the first branches, the probabilities and the answer.",
+  "steps": [
+   "The first branches are the thing you don't observe.",
+   "The second branches are the evidence.",
+   "Divide the evidence branch you want by the total evidence."
+  ],
+  "problems": [
+   {
+    "q": "2% of laptops are defective. A test flags 90% of defective ones and 5% of good ones. A laptop is flagged. How likely is it defective?",
+    "asked": 0,
+    "states": [
+     {
+      "name": "Defective",
+      "kw": [
+       "defect",
+       "bad",
+       "broken"
+      ],
+      "not": [
+       "not defect"
+      ],
+      "p": 0.02,
+      "lik": 0.9
+     },
+     {
+      "name": "Good",
+      "kw": [
+       "good",
+       "fine",
+       "not defect",
+       "working"
+      ],
+      "not": [
+       "flag"
+      ],
+      "p": 0.98,
+      "lik": 0.05
+     }
+    ],
+    "ev": {
+     "name": "Flagged",
+     "kw": [
+      "flag"
+     ]
+    },
+    "ans": 0.2687
+   }
+  ]
+ }
+]

@@ -16,6 +16,8 @@ COMMANDS = {
     "units": ("pincheck", "main", "show a source's reconstructed paragraph/page/note numbering"),
     "guard": ("guard", "main", "fail if confidential case material appears in the repo"),
     "lint": ("lint", "main", "lint skills, plugin manifests, the marketplace and vendored scripts"),
+    "exam": ("exambank", "main", "check an exam-prep question bank, or build the practice app from it"),
+    "examtest": ("examtest", "main", "browser smoke test of a built practice app, desktop and phone"),
 }
 
 

@@ -58,7 +58,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ),
     ("DATED-DRAFT", re.compile(r"[\w ()-]*\d{4}[._-]\d{2}[._-]\d{2}[\w ()-]*\.(?:docx?|pdf|xlsx?)\b", re.I)),
     ("HOME-PATH", re.compile(r"(?:/Users|/home|C:\\Users)[/\\](?!runner\b|claude\b|user\b|you\b)[A-Za-z][\w.-]+")),
-    ("EMAIL", re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")),
+    ("EMAIL", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b")),
 ]
 
 
