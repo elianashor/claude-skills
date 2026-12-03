@@ -1,0 +1,20 @@
+{
+  "name": "exam-prep",
+  "version": "1.1.0",
+  "description": "A blind-tested exam-prediction algorithm, a verified question bank and an installable practice app with rubric grading, confidence ratings, cross-out, Learn-from-misses lessons, comments to Claude and synced progress.",
+  "author": {
+    "name": "Eliana Shor",
+    "url": "https://github.com/elianashor"
+  },
+  "homepage": "https://github.com/elianashor/claude-skills",
+  "repository": "https://github.com/elianashor/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "exam-prep",
+    "study",
+    "practice-exam",
+    "spaced-retrieval",
+    "education",
+    "claude-artifacts"
+  ]
+}

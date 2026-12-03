@@ -36,7 +36,7 @@ Skills update themselves from user feedback, but only with format and method rul
 
 ## Releasing
 
-1. Bump the version in `src/pincite/__init__.py` and both `plugins/*/.claude-plugin/plugin.json` files.
+1. Bump the version in `src/pincite/__init__.py` and every `plugins/*/.claude-plugin/plugin.json` file.
 2. Add a section to `CHANGELOG.md`.
 3. Tag `vX.Y.Z` and push the tag. The release workflow checks that all versions agree, runs the tests, and publishes the skill bundles, plugin bundles, wheel, sdist and checksums.
 

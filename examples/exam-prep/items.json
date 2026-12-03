@@ -1,0 +1,192 @@
+[
+ {
+  "id": "F1",
+  "set": "predicted",
+  "topic": "demand",
+  "source": "Lec 1 slide 4 (synthetic)",
+  "type": "mc",
+  "stem": "A cafe raises the price of a latte from $4 to $5 and sales fall from 100 to 90 cups a day. Using the midpoint method, demand is",
+  "options": {
+   "a": "elastic, because quantity changed",
+   "b": "inelastic, since |elasticity| < 1",
+   "c": "unit elastic at about 1",
+   "d": "perfectly inelastic overall"
+  },
+  "answer": "b",
+  "why": {
+   "a": "Any change in quantity does not make demand elastic; elasticity compares the percent changes.",
+   "c": "Midpoint elasticity is (10/95)/(1/4.5) = 0.47, not 1.",
+   "d": "Perfectly inelastic means quantity does not change at all, but it fell by 10."
+  },
+  "trap": {
+   "a": "any change means elastic",
+   "c": "skipped the computation",
+   "d": "confused inelastic with perfectly inelastic"
+  },
+  "explanation": "%ΔQ = 10/95 = 10.5%, %ΔP = 1/4.5 = 22.2%, so |e| = 0.47 < 1: inelastic.",
+  "iso": "elasticity_midpoint"
+ },
+ {
+  "id": "E1",
+  "set": "extra",
+  "topic": "demand",
+  "source": "PS1 Q2 (synthetic)",
+  "type": "mc",
+  "stem": "Bus fares rise from $2 to $3 and riders fall from 500 to 300. Using the midpoint method, demand is",
+  "options": {
+   "a": "inelastic, since |elasticity| < 1",
+   "b": "elastic, since |elasticity| > 1",
+   "c": "unit elastic at exactly 1",
+   "d": "perfectly elastic overall"
+  },
+  "answer": "b",
+  "why": {
+   "a": "Midpoint elasticity is (200/400)/(1/2.5) = 1.25, which is above 1.",
+   "c": "1.25 is not 1.",
+   "d": "Perfectly elastic means any price rise drops quantity to zero."
+  },
+  "trap": {
+   "a": "used price as the base",
+   "c": "rounded to one",
+   "d": "confused elastic with perfectly elastic"
+  },
+  "explanation": "%ΔQ = 200/400 = 50%, %ΔP = 1/2.5 = 40%, |e| = 1.25 > 1.",
+  "iso": "elasticity_midpoint"
+ },
+ {
+  "id": "F2",
+  "set": "predicted",
+  "topic": "demand",
+  "source": "Lec 2 slide 9 (synthetic)",
+  "type": "short",
+  "stem": "A town's water price doubles, but households barely cut back. Explain why, using a concept from class.",
+  "length": "2-3 sentences",
+  "model": "Demand for water is price inelastic. Water has few substitutes and is a necessity, so the percent drop in quantity is much smaller than the percent rise in price.",
+  "rubric": [
+   {
+    "pts": 1,
+    "text": "Names price-inelastic demand"
+   },
+   {
+    "pts": 1,
+    "text": "Explains why: few substitutes or a necessity"
+   }
+  ],
+  "common_errors": [
+   "Saying supply is inelastic: the question is about how buyers respond."
+  ],
+  "iso": "inelastic_explain"
+ },
+ {
+  "id": "E2",
+  "set": "extra",
+  "topic": "demand",
+  "source": "Lec 2 slide 10 (synthetic)",
+  "type": "short",
+  "stem": "Insulin makers raise prices sharply, yet patients buy about the same amount. Explain why, using a concept from class.",
+  "length": "2-3 sentences",
+  "model": "Demand for insulin is price inelastic because it is a necessity with no close substitutes.",
+  "rubric": [
+   {
+    "pts": 1,
+    "text": "Names price-inelastic demand"
+   },
+   {
+    "pts": 1,
+    "text": "Explains why: necessity or no close substitutes"
+   }
+  ],
+  "iso": "inelastic_explain"
+ },
+ {
+  "id": "F3",
+  "set": "predicted",
+  "topic": "probability",
+  "source": "PS2 Q1 (synthetic)",
+  "type": "quant",
+  "title": "Free throws",
+  "setup": "Jordan makes each free throw with probability 0.7, independently. He shoots three.",
+  "parts": [
+   {
+    "label": "a",
+    "stem": "What is the probability he makes all three?",
+    "kind": "number",
+    "answer": 0.343,
+    "tol": 0.001,
+    "rubric": [
+     {
+      "pts": 1,
+      "text": "Setup: 0.7 × 0.7 × 0.7 (independence)"
+     },
+     {
+      "pts": 1,
+      "text": "Answer: 0.343"
+     }
+    ],
+    "solution": "P(all three) = 0.7^3 = 0.343."
+   },
+   {
+    "label": "b",
+    "stem": "What is the probability he makes at least one?",
+    "kind": "number",
+    "answer": 0.973,
+    "tol": 0.001,
+    "rubric": [
+     {
+      "pts": 1,
+      "text": "Setup: 1 − P(misses all three) = 1 − 0.3^3"
+     },
+     {
+      "pts": 1,
+      "text": "Answer: 0.973"
+     }
+    ],
+    "solution": "P(miss all) = 0.3^3 = 0.027, so P(at least one) = 1 − 0.027 = 0.973."
+   },
+   {
+    "label": "c",
+    "stem": "Why can you multiply the probabilities in part (a)?",
+    "kind": "text",
+    "answer": "Because the shots are independent: one shot's result does not change another's probability.",
+    "rubric": [
+     {
+      "pts": 1,
+      "text": "Independence: one shot does not affect another"
+     }
+    ],
+    "solution": "Independence means P(A and B) = P(A)P(B)."
+   }
+  ],
+  "iso": "at_least_once"
+ },
+ {
+  "id": "E3",
+  "set": "extra",
+  "topic": "probability",
+  "source": "Lec 3 slide 12 (synthetic)",
+  "type": "quant",
+  "title": "Alarm clocks",
+  "setup": "Sam sets two alarms. Each fails with probability 0.1, independently.",
+  "parts": [
+   {
+    "label": "a",
+    "stem": "What is the probability at least one alarm rings?",
+    "kind": "number",
+    "answer": 0.99,
+    "tol": 0.001,
+    "rubric": [
+     {
+      "pts": 1,
+      "text": "Setup: 1 − 0.1 × 0.1"
+     },
+     {
+      "pts": 1,
+      "text": "Answer: 0.99"
+     }
+    ],
+    "solution": "1 − 0.1^2 = 0.99."
+   }
+  ],
+  "iso": "at_least_once"
+ }
+]

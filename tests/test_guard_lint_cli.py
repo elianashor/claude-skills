@@ -29,6 +29,7 @@ def test_builtin_patterns_need_no_secrets():
             "Saved under /Users/someone/Documents/case.",  # synthetic leak sample. pincite-guard: allow
             "Write to person@lawfirm.com or noreply@github.com.",  # synthetic leak sample. pincite-guard: allow
             "Ordinary text with 2019 data and Section-3-Cheat-Sheet.pdf.",
+            "A font URL with family=Sans:opsz,wght@12..96,500 is not an address.",
             "Allowed line person@lawfirm.com  pincite-guard: allow",
         ]
     )
@@ -133,4 +134,5 @@ def test_bundles_are_reproducible(tmp_path):
     assert sorted(Path(p).name for p in (out1 / "plugins").iterdir()) == [
         "cheat-sheets-plugin.zip",
         "citation-table-plugin.zip",
+        "exam-prep-plugin.zip",
     ]

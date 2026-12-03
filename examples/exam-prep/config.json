@@ -1,0 +1,43 @@
+{
+ "course": "ECN 100 (synthetic example)",
+ "title": "Final Exam Practice",
+ "eyebrow": "ECN 100 · Intermediate Micro · Example",
+ "when": "Fri Dec 11, 1:00–3:00 pm · written + multiple choice",
+ "scope": "Cumulative: Lec 1 → Lec 3",
+ "examLabel": "the ECN 100 final (cumulative; short answer, multiple choice and quantitative problems)",
+ "gradeContext": "ECN 100 exam",
+ "storageKey": "ecn100-final-practice-v1",
+ "dbKey": "ecn100_final",
+ "version": "1.0",
+ "updated": "2026-12-03",
+ "sets": [
+  [
+   "predicted",
+   "Predicted final (in exam order)"
+  ],
+  [
+   "extra",
+   "Targeted practice: your weak spots"
+  ],
+  [
+   "theory",
+   "Theory and definitions"
+  ],
+  [
+   "retest",
+   "Retest"
+  ]
+ ],
+ "topics": [
+  {
+   "id": "demand",
+   "name": "Demand and elasticity",
+   "lectures": "Lec 1-2"
+  },
+  {
+   "id": "probability",
+   "name": "Probability rules",
+   "lectures": "Lec 3"
+  }
+ ]
+}
